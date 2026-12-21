@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề ôn tập A2 Flyers - Số 2: Present Perfect</title>
+  <style>
+    :root {
+      --red-primary: #c81e1e;
+      --red-dark: #9b1c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --red-accent: #ef4444;
+      --bg-page: #fffafa;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-neutral: #e5e7eb;
+      --green-bg: #ecfdf5;
+      --green-border: #10b981;
+      --green-text: #065f46;
+      --warn-bg: #fff7ed;
+      --warn-border: #f97316;
+      --warn-text: #9a3412;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(200, 30, 30, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 320px, #fffafa 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 17px;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--red-primary) 0%, #dc2626 55%, #e11d48 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(200, 30, 30, 0.22);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 4.2vw, 31px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      opacity: 0.96;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Student Info Card */
+    .info-card {
+      background: var(--card-bg);
+      border: 2px solid var(--red-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border-neutral);
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(200, 30, 30, 0.12);
+    }
+
+    .guide-box {
+      background: var(--red-soft);
+      border-left: 5px solid var(--red-primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #7f1d1d;
+    }
+
+    /* Result Banner */
+    .result-box {
+      display: none;
+      margin-bottom: 24px;
+      background: #ffffff;
+      border: 3px solid var(--red-primary);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(200, 30, 30, 0.15);
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      border: 6px solid var(--red-primary);
+      margin-bottom: 14px;
+    }
+
+    .score-value {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--red-primary);
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-top: 5px;
+    }
+
+    .result-comment {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .result-student {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Section Header & Body */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--red-primary);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 14px 14px 0 0;
+      margin-top: 26px;
+    }
+
+    .section-header h2 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .section-points {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section-body {
+      background: var(--card-bg);
+      border: 2px solid var(--red-border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Question Cards */
+    .question-card {
+      padding: 18px;
+      border: 2px solid #f3f4f6;
+      border-radius: 14px;
+      background: #ffffff;
+      margin-bottom: 16px;
+      transition: border-color 0.25s, background-color 0.25s;
+    }
+
+    .question-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-card.correct {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+    }
+
+    .question-card.incorrect {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .q-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .q-badge {
+      background: var(--red-soft);
+      color: var(--red-primary);
+      border: 1px solid var(--red-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .q-point {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    /* Radio Options */
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .options-list.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 15px;
+      border: 2px solid var(--border-neutral);
+      border-radius: 12px;
+      background: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      border-color: var(--red-accent);
+      background: var(--red-soft);
+    }
+
+    .option-btn input[type="radio"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--red-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected {
+      border-color: var(--red-primary);
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    /* Inline Selects & Sentence Box */
+    select.inline-select {
+      padding: 6px 12px;
+      margin: 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 2px solid var(--red-border);
+      border-radius: 10px;
+      background: #fffafa;
+      color: var(--red-dark);
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.inline-select:focus {
+      border-color: var(--red-primary);
+    }
+
+    .sentence-block {
+      background: #fafafa;
+      border: 1px solid var(--border-neutral);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 17px;
+      line-height: 2;
+    }
+
+    /* Word Ordering Tiles */
+    .reorder-area {
+      background: #fafafa;
+      border: 2px dashed var(--red-border);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 64px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .reorder-placeholder {
+      color: #9ca3af;
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .word-chip {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--red-border);
+      background: #ffffff;
+      color: var(--red-dark);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      transition: transform 0.12s, background-color 0.15s, border-color 0.15s;
+      user-select: none;
+    }
+
+    .word-chip:hover {
+      background: var(--red-soft);
+      transform: translateY(-1px);
+    }
+
+    .word-chip.in-answer {
+      background: var(--red-primary);
+      color: #ffffff;
+      border-color: var(--red-dark);
+    }
+
+    .word-chip.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .mini-btn {
+      padding: 8px 14px;
+      border: 1.5px solid var(--border-neutral);
+      background: #ffffff;
+      color: var(--text-muted);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+    }
+
+    /* Reading Passage */
+    .passage-card {
+      background: #fff5f5;
+      border: 2px solid var(--red-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .passage-card h3 {
+      color: var(--red-dark);
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .passage-card p {
+      font-size: 16.5px;
+      line-height: 2;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+
+    .passage-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .blank-tag {
+      display: inline-block;
+      background: var(--red-primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 2px;
+      vertical-align: middle;
+    }
+
+    /* Dialogue Prompt */
+    .dialogue-prompt {
+      background: #f9fafb;
+      border-left: 4px solid var(--red-primary);
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .speaker {
+      color: var(--red-primary);
+      font-weight: 800;
+    }
+
+    /* Feedback inside each question */
+    .q-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .q-feedback.show {
+      display: block;
+    }
+
+    .q-feedback.ok {
+      background: #d1fae5;
+      color: var(--green-text);
+      border: 1px solid #6ee7b7;
+    }
+
+    .q-feedback.no {
+      background: #ffedd5;
+      color: var(--warn-text);
+      border: 1px solid #fdba74;
+    }
+
+    /* Subheading inside Section 3 */
+    .sub-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--red-dark);
+      margin: 18px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--red-primary);
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      padding: 15px 32px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.2s, background-color 0.2s;
+      min-width: 180px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--red-primary);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(200, 30, 30, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--red-primary);
+      border: 2px solid var(--red-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--red-soft);
+    }
+
+    /* Custom Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 26px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border-top: 6px solid var(--red-primary);
+    }
+
+    .modal h3 {
+      color: var(--red-dark);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions .btn {
+      min-width: 140px;
+      padding: 12px 18px;
+      font-size: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-body {
+        padding: 14px;
+      }
+      .question-card {
+        padding: 14px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">Cambridge A2 Flyers • Grade 5 • Test 2</div>
+      <h1>Đề ôn tập A2 Flyers - Số 2: Present Perfect</h1>
+      <p>Luyện tập Past Participle (V3), <strong>just, already, still, yet, for, since</strong> qua 4 phần chuẩn đề thi.</p>
+    </header>
+
+    <section class="info-card">
+      <div class="info-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh:</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Trần Gia Bảo">
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp:</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 5B">
+        </div>
+      </div>
+      <div class="guide-box">
+        <strong>Hướng dẫn làm bài:</strong> Đề gồm 4 phần (tổng <strong>10,0 điểm</strong>). Em hãy đọc kỹ từng câu, bấm chọn đáp án hoặc sắp xếp các thẻ từ, sau đó nhấn <strong>“Nộp bài”</strong> ở cuối trang để xem điểm và giải thích chi tiết.
+      </div>
+    </section>
+
+    <div id="resultBox" class="result-box" aria-live="polite">
+      <div class="score-circle">
+        <span class="score-value" id="scoreValue">0/10</span>
+        <span class="score-label">ĐIỂM SỐ</span>
+      </div>
+      <div class="result-comment" id="resultComment"></div>
+      <div class="result-student" id="resultStudent"></div>
+    </div>
+
+    <form id="quizForm" novalidate>
+      <!-- PHẦN 1: Từ vựng & Ngữ nghĩa (2,0 điểm - 4 câu, 0,5đ/câu) -->
+      <div class="section-header">
+        <h2>Phần 1: Từ vựng &amp; Ngữ nghĩa</h2>
+        <span class="section-points">2,0 điểm (4 câu × 0,5đ)</span>
+      </div>
+      <div class="section-body">
+        <!-- Câu 1 -->
+        <div class="question-card" id="card-q1">
+          <div class="q-title">
+            <span class="q-badge">Câu 1</span>
+            <span>Choose the correct past participle (V3) of the verb <strong>"break"</strong>:</span>
+            <span class="q-point">0,5 điểm</span>
+          </div>
+          <div class="options-list">
+            <label class="option-btn"><input type="radio" name="q1" value="A"> A. broke</label>
+            <label class="option-btn"><input type="radio" name="q1" value="B"> B. broken</label>
+            <label class="option-btn"><input type="radio" name="q1" value="C"> C. breaked</label>
+            <label class="option-btn"><input type="radio" name="q1" value="D"> D. breaking</label>
+          </div>
+          <div class="q-feedback" id="fb-q1"></div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="question-card" id="card-q2">
+          <div class="q-title">
+            <span class="q-badge">Câu 2</span>
+            <span>Choose the correct past participle (V3) of the verb <strong>"take"</strong>:</span>
+            <span class="q-point">0,5 điểm</span>
+          </div>
+          <div class="options-list">
+            <label class="option-btn"><input type="radio" name="q2" value="A"> A. took</label>
+            <label class="option-btn"><input type="radio" name="q2" value="B"> B. taked</label>
+            <label class="option-btn"><input type="radio" name="q2" value="C"> C. taken</label>
+            <label class="option-btn"><input type="radio" name="q2" value="D"> D. taking</label>
+          </div>
+          <div class="q-feedback" id="fb-q2"></div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="question-card" id="card-q3">
+          <div class="q-title">
+            <span class="q-badge">Câu 3</span>
+            <span>We use <strong>'______'</strong> to talk about a period of time (like <em>"three days"</em> or <em>"two months"</em>).</span>
+            <span class="q-point">0,5 điểm</span>
+          </div>
+          <div class="options-list">
+            <label class="option-btn"><input type="radio" name="q3" value="A"> A. since</label>
+            <label class="option-btn"><input type="radio" name="q3" value="B"> B. for</label>
+            <label class="option-btn"><input type="radio" name="q3" value="C"> C. just</label>
+            <label class="option-btn"><input type="radio" name="q3" value="D"> D. still</label>
+          </div>
+          <div class="q-feedback" id="fb-q3"></div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="question-card" id="card-q4">
+          <div class="q-title">
+            <span class="q-badge">Câu 4</span>
+            <span>Which word means something happened <strong>sooner than expected</strong> (in positive sentences)?</span>
+            <span class="q-point">0,5 điểm</span>
+          </div>
+          <div class="options-list">
+            <label class="option-btn"><input type="radio" name="q4" value="A"> A. yet</label>
+            <label class="option-btn"><input type="radio" name="q4" value="B"> B. still</label>
+            <label class="option-btn"><input type="radio" name="q4" value="C"> C. already</label>
+            <label class="option-btn"><input type="radio" name="q4" value="D"> D. since</label>
+          </div>
+          <div class="q-feedback" id="fb-q4"></div>
+        </div>
+      </div>
+
+      <!-- PHẦN 2: Ngữ pháp & Cấu trúc câu (3,0 điểm - 4 câu, 0,75đ/câu) -->
+      <div class="section-header">
+        <h2>Phần 2: Ngữ pháp &amp; Cấu trúc câu</h2>
+        <span class="section-points">3,0 điểm (4 câu × 0,75đ)</span>
+      </div>
+      <div class="section-body">
+        <!-- Câu 5 (Dropdown) -->
+        <div class="question-card" id="card-q5">
+          <div class="q-title">
+            <span class="q-badge">Câu 5</span>
+            <span>Chọn từ đúng điền vào chỗ trống (dùng thì Present Perfect):</span>
+            <span class="q-point">0,75 điểm</span>
+          </div>
+          <div class="sentence-block">
+            David
+            <select class="inline-select" id="q5-select" aria-label="Choose the correct option for question 5">
+              <option value="">-- chọn --</option>
+              <option value="has just written">has just written</option>
+              <option value="have just written">have just written</option>
+              <option value="has just wrote">has just wrote</option>
+              <option value="have just wrote">have just wrote</option>
+            </select>
+            a postcard to his grandmother.
+          </div>
+          <div class="q-feedback" id="fb-q5"></div>
+        </div>
+
+        <!-- Câu 6 (Dropdown) -->
+        <div class="question-card" id="card-q6">
+          <div class="q-title">
+            <span class="q-badge">Câu 6</span>
+            <span>Chọn từ đúng điền vào chỗ trống:</span>
+            <span class="q-point">0,75 điểm</span>
+          </div>
+          <div class="sentence-block">
+            We haven't visited our uncle in Da Nang
+            <select class="inline-select" id="q6-select" aria-label="Choose for or since or yet or still">
+              <option value="">-- chọn --</option>
+              <option value="for">for</option>
+              <option value="since">since</option>
+              <option value="already">already</option>
+              <option value="just">just</option>
+            </select>
+            last summer.
+          </div>
+          <div class="q-feedback" id="fb-q6"></div>
+        </div>
+
+        <!-- Câu 7 (Word Order 1) -->
+        <div class="question-card" id="card-q7">
+          <div class="q-title">
+            <span class="q-badge">Câu 7</span>
+            <span>Bấm chọn các thẻ từ để sắp xếp thành câu hoàn chỉnh:</span>
+            <span class="q-point">0,75 điểm</span>
+          </div>
+          <div class="reorder-area" id="q7AnswerArea"></div>
+          <div class="word-bank" id="q7WordBank"></div>
+          <button type="button" class="mini-btn" id="q7ResetBtn">↺ Xếp lại câu này</button>
+          <div class="q-feedback" id="fb-q7"></div>
+        </div>
+
+        <!-- Câu 8 (Word Order 2) -->
+        <div class="question-card" id="card-q8">
+          <div class="q-title">
+            <span class="q-badge">Câu 8</span>
+            <span>Bấm chọn các thẻ từ để sắp xếp thành câu hỏi hoàn chỉnh:</span>
+            <span class="q-point">0,75 điểm</span>
+          </div>
+          <div class="reorder-area" id="q8AnswerArea"></div>
+          <div class="word-bank" id="q8WordBank"></div>
+          <button type="button" class="mini-btn" id="q8ResetBtn">↺ Xếp lại câu này</button>
+          <div class="q-feedback" id="fb-q8"></div>
+        </div>
+      </div>
+
+      <!-- PHẦN 3: Đọc hiểu & Hoàn thiện đoạn văn (3,0 điểm - 6 câu, 0,5đ/câu) -->
+      <div class="section-header">
+        <h2>Phần 3: Đọc hiểu &amp; Hoàn thiện đoạn văn</h2>
+        <span class="section-points">3,0 điểm (6 câu × 0,5đ)</span>
+      </div>
+      <div class="section-body">
+        <article class="passage-card">
+          <h3>Our Grade 5 Camping Trip</h3>
+          <p>
+            Last Friday morning, our Grade 5 class went on a camping trip in the green hills near our town. Our teacher, Mr. Nam,
+            <span class="blank-tag">Câu 9</span>
+            <select class="inline-select" id="q9-select" aria-label="Question 9 blank">
+              <option value="">-- chọn --</option>
+              <option value="has organized">has organized</option>
+              <option value="have organized">have organized</option>
+              <option value="has organize">has organize</option>
+            </select>
+            this trip every year since 2021, so he knows the campsite very well.
+          </p>
+          <p>
+            We arrived at ten o'clock, and everyone was full of energy. By lunchtime, the boys had put up the blue tents, and the girls had
+            <span class="blank-tag">Câu 10</span>
+            <select class="inline-select" id="q10-select" aria-label="Question 10 blank">
+              <option value="">-- chọn --</option>
+              <option value="yet">yet</option>
+              <option value="already">already</option>
+              <option value="since">since</option>
+            </select>
+            prepared fruit and sandwiches for the picnic.
+          </p>
+          <p>
+            Now it is four o'clock in the afternoon. Mai and I have just collected dry wood for the evening campfire. However, Tom and Leo still haven't returned from their nature walk near the small river. We haven't started cooking dinner
+            <span class="blank-tag">Câu 11</span>
+            <select class="inline-select" id="q11-select" aria-label="Question 11 blank">
+              <option value="">-- chọn --</option>
+              <option value="just">just</option>
+              <option value="for">for</option>
+              <option value="yet">yet</option>
+            </select>
+            because we are waiting for them.
+          </p>
+          <p>
+            I have been best friends with Mai for three years, and this camping trip is the most exciting adventure we have ever shared together!
+          </p>
+        </article>
+
+        <!-- Hidden cards for feedback on Q9, Q10, Q11 -->
+        <div class="sub-heading">Kết quả điền từ trong đoạn văn (Câu 9 – 11)</div>
+        <div class="question-card" id="card-q9" style="display:none;"><div class="q-feedback" id="fb-q9"></div></div>
+        <div class="question-card" id="card-q10" style="display:none;"><div class="q-feedback" id="fb-q10"></div></div>
+        <div class="question-card" id="card-q11" style="display:none;"><div class="q-feedback" id="fb-q11"></div></div>
+
+        <div class="sub-heading">Đúng hay Sai (True / False) — Câu 12 – 14</div>
+
+        <!-- Câu 12 -->
+        <div class="question-card" id="card-q12">
+          <div class="q-title">
+            <span class="q-badge">Câu 12</span>
+            <span>Mr. Nam has organized the Grade 5 camping trip since 2021.</span>
+            <span class="q-point">0,5 điểm</span>
+          </div>
+          <div class="options-list">
+            <label class="option-btn"><input type="radio" name="q12" value="True"> True (Đúng)</label>
+            <label class="option-btn"><input type="radio" name="q12" value="False"> False (Sai)</label>
+          </div>
+          <div class="q-feedback" id="fb-q12"></div>
+        </div>
+
+        <!-- Câu 13 -->
+        <div class="question-card" id="card-q13">
+          <div class="q-title">
+            <span class="q-badge">Câu 13</span>
+            <span>Tom and Leo have already returned from their nature walk near the river.</span>
+            <span class="q-point">0,5 điểm</span>
+          </div>
+          <div class="options-list">
+            <label class="option-btn"><input type="radio" name="q13" value="True"> True (Đúng)</label>
+            <label class="option-btn"><input type="radio" name="q13" value="False"> False (Sai)</label>
+          </div>
+          <div class="q-feedback" id="fb-q13"></div>
+        </div>
+
+        <!-- Câu 14 -->
+        <div class="question-card" id="card-q14">
+          <div class="q-title">
+            <span class="q-badge">Câu 14</span>
+            <span>The writer and Mai have been best friends for three years.</span>
+            <span class="q-point">0,5 điểm</span>
+          </div>
+          <div class="options-list">
+            <label class="option-btn"><input type="radio" name="q14" value="True"> True (Đúng)</label>
+            <label class="option-btn"><input type="radio" name="q14" value="False"> False (Sai)</label>
+          </div>
+          <div class="q-feedback" id="fb-q14"></div>
+        </div>
+      </div>
+
+      <!-- PHẦN 4: Hội thoại tình huống ngắn (2,0 điểm - 2 câu, 1,0đ/câu) -->
+      <div class="section-header">
+        <h2>Phần 4: Hội thoại tình huống ngắn</h2>
+        <span class="section-points">2,0 điểm (2 câu × 1,0đ)</span>
+      </div>
+      <div class="section-body">
+        <!-- Câu 15 -->
+        <div class="question-card" id="card-q15">
+          <div class="q-title">
+            <span class="q-badge">Câu 15</span>
+            <span>Chọn câu đáp lại tự nhiên nhất:</span>
+            <span class="q-point">1,0 điểm</span>
+          </div>
+          <div class="dialogue-prompt">
+            <span class="speaker">Ben:</span> "Have you finished your science project yet, Hoa?"
+          </div>
+          <div class="options-list single-col">
+            <label class="option-btn"><input type="radio" name="q15" value="A"> A. No, I still haven't finished it. I need more time.</label>
+            <label class="option-btn"><input type="radio" name="q15" value="B"> B. No, I finished it already tomorrow.</label>
+            <label class="option-btn"><input type="radio" name="q15" value="C"> C. Yes, I have seen it since two hours.</label>
+          </div>
+          <div class="q-feedback" id="fb-q15"></div>
+        </div>
+
+        <!-- Câu 16 -->
+        <div class="question-card" id="card-q16">
+          <div class="q-title">
+            <span class="q-badge">Câu 16</span>
+            <span>Chọn câu đáp lại tự nhiên nhất:</span>
+            <span class="q-point">1,0 điểm</span>
+          </div>
+          <div class="dialogue-prompt">
+            <span class="speaker">Tom:</span> "Why are your shoes so wet, Mai?"
+          </div>
+          <div class="options-list single-col">
+            <label class="option-btn"><input type="radio" name="q16" value="A"> A. Because I have just walked in the rain.</label>
+            <label class="option-btn"><input type="radio" name="q16" value="B"> B. Because I walk in the rain yet.</label>
+            <label class="option-btn"><input type="radio" name="q16" value="C"> C. Because I have been wet since two minutes.</label>
+          </div>
+          <div class="q-feedback" id="fb-q16"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="submitBtn">Nộp bài</button>
+        <button type="button" class="btn btn-secondary" id="resetBtn">Làm lại</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Xác nhận nộp bài</h3>
+      <p>Em vẫn còn câu chưa trả lời. Em có muốn nộp bài không?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modalBackBtn">Quay lại làm tiếp</button>
+        <button type="button" class="btn btn-primary" id="modalSubmitBtn">Vẫn nộp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Helper tạo bài sắp xếp thẻ từ dùng chung cho Câu 7 và Câu 8
+    function createWordOrderWidget(config) {
+      let selectedIds = [];
+      const answerArea = document.getElementById(config.answerAreaId);
+      const wordBank = document.getElementById(config.wordBankId);
+      const resetBtn = document.getElementById(config.resetBtnId);
+
+      function render() {
+        answerArea.innerHTML = "";
+        if (selectedIds.length === 0) {
+          const placeholder = document.createElement("span");
+          placeholder.className = "reorder-placeholder";
+          placeholder.textContent = "Bấm vào các thẻ từ bên dưới để xếp câu tại đây...";
+          answerArea.appendChild(placeholder);
+        } else {
+          selectedIds.forEach((id) => {
+            const wordObj = config.words.find((w) => w.id === id);
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "word-chip in-answer";
+            chip.textContent = wordObj.text;
+            chip.title = "Bấm để bỏ từ này";
+            chip.addEventListener("click", () => {
+              selectedIds = selectedIds.filter((item) => item !== id);
+              render();
+            });
+            answerArea.appendChild(chip);
+          });
+        }
+
+        wordBank.innerHTML = "";
+        config.words.forEach((wordObj) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          const isUsed = selectedIds.includes(wordObj.id);
+          chip.className = "word-chip" + (isUsed ? " used" : "");
+          chip.textContent = wordObj.text;
+          chip.addEventListener("click", () => {
+            if (!selectedIds.includes(wordObj.id)) {
+              selectedIds.push(wordObj.id);
+              render();
+            }
+          });
+          wordBank.appendChild(chip);
+        });
+      }
+
+      resetBtn.addEventListener("click", () => {
+        selectedIds = [];
+        render();
+      });
+
+      render();
+
+      return {
+        getSentence: () =>
+          selectedIds.map((id) => config.words.find((w) => w.id === id).text).join(" "),
+        isComplete: () => selectedIds.length === config.words.length,
+        reset: () => {
+          selectedIds = [];
+          render();
+        }
+      };
+    }
+
+    const q7Widget = createWordOrderWidget({
+      answerAreaId: "q7AnswerArea",
+      wordBankId: "q7WordBank",
+      resetBtnId: "q7ResetBtn",
+      words: [
+        { id: 1, text: "seen" },
+        { id: 2, text: "I" },
+        { id: 3, text: "movie." },
+        { id: 4, text: "already" },
+        { id: 5, text: "have" },
+        { id: 6, text: "this" }
+      ]
+    });
+
+    const q8Widget = createWordOrderWidget({
+      answerAreaId: "q8AnswerArea",
+      wordBankId: "q8WordBank",
+      resetBtnId: "q8ResetBtn",
+      words: [
+        { id: 1, text: "lunch" },
+        { id: 2, text: "Have" },
+        { id: 3, text: "yet?" },
+        { id: 4, text: "had" },
+        { id: 5, text: "you" }
+      ]
+    });
+
+    // Tô màu nút radio đang chọn
+    document.querySelectorAll('.option-btn input[type="radio"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const name = radio.name;
+        document.querySelectorAll(`input[name="${name}"]`).forEach((r) => {
+          r.closest(".option-btn").classList.toggle("selected", r.checked);
+        });
+      });
+    });
+
+    function getRadioValue(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function formatVNNumber(num) {
+      const rounded = Math.round(num * 100) / 100;
+      return rounded.toString().replace(".", ",");
+    }
+
+    function hasUnansweredQuestions() {
+      const radios = ["q1", "q2", "q3", "q4", "q12", "q13", "q14", "q15", "q16"];
+      const selects = ["q5-select", "q6-select", "q9-select", "q10-select", "q11-select"];
+      const anyRadioEmpty = radios.some((name) => !getRadioValue(name));
+      const anySelectEmpty = selects.some((id) => !document.getElementById(id).value);
+      return anyRadioEmpty || anySelectEmpty || !q7Widget.isComplete() || !q8Widget.isComplete();
+    }
+
+    function setQuestionState(cardId, fbId, isCorrect, message, forceShow) {
+      const card = document.getElementById(cardId);
+      const fb = document.getElementById(fbId);
+      if (forceShow) {
+        card.style.display = "block";
+      }
+      card.classList.remove("correct", "incorrect");
+      card.classList.add(isCorrect ? "correct" : "incorrect");
+      fb.className = "q-feedback show " + (isCorrect ? "ok" : "no");
+      fb.innerHTML = message;
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+
+      // PHẦN 1: 4 câu x 0,5đ = 2,0đ
+      const q1Ok = getRadioValue("q1") === "B";
+      if (q1Ok) score += 0.5;
+      setQuestionState("card-q1", "fb-q1", q1Ok,
+        q1Ok ? "✓ Chính xác! (+0,5 điểm)"
+             : "Cần xem lại (0đ). Đáp án đúng: <strong>B. broken</strong> (break – broke – broken).");
+
+      const q2Ok = getRadioValue("q2") === "C";
+      if (q2Ok) score += 0.5;
+      setQuestionState("card-q2", "fb-q2", q2Ok,
+        q2Ok ? "✓ Chính xác! (+0,5 điểm)"
+             : "Cần xem lại (0đ). Đáp án đúng: <strong>C. taken</strong> (take – took – taken).");
+
+      const q3Ok = getRadioValue("q3") === "B";
+      if (q3Ok) score += 0.5;
+      setQuestionState("card-q3", "fb-q3", q3Ok,
+        q3Ok ? "✓ Chính xác! (+0,5 điểm) — Dùng <strong>for</strong> với khoảng thời gian."
+             : "Cần xem lại (0đ). Đáp án đúng: <strong>B. for</strong> (dùng cho khoảng thời gian như 'three days', 'two months').");
+
+      const q4Ok = getRadioValue("q4") === "C";
+      if (q4Ok) score += 0.5;
+      setQuestionState("card-q4", "fb-q4", q4Ok,
+        q4Ok ? "✓ Chính xác! (+0,5 điểm)"
+             : "Cần xem lại (0đ). Đáp án đúng: <strong>C. already</strong> (đã rồi — xảy ra sớm hơn dự kiến).");
+
+      // PHẦN 2: 4 câu x 0,75đ = 3,0đ
+      const q5Ok = document.getElementById("q5-select").value === "has just written";
+      if (q5Ok) score += 0.75;
+      setQuestionState("card-q5", "fb-q5", q5Ok,
+        q5Ok ? "✓ Chính xác! (+0,75 điểm)"
+             : "Cần xem lại (0đ). Đáp án đúng: <strong>has just written</strong> (chủ ngữ số ít 'David' + has + V3 'written').");
+
+      const q6Ok = document.getElementById("q6-select").value === "since";
+      if (q6Ok) score += 0.75;
+      setQuestionState("card-q6", "fb-q6", q6Ok,
+        q6Ok ? "✓ Chính xác! (+0,75 điểm)"
+             : "Cần xem lại (0đ). Đáp án đúng: <strong>since</strong> ('last summer' là mốc thời gian bắt đầu).");
+
+      const q7Target = "I have already seen this movie.";
+      const q7Ok = q7Widget.getSentence() === q7Target;
+      if (q7Ok) score += 0.75;
+      setQuestionState("card-q7", "fb-q7", q7Ok,
+        q7Ok ? "✓ Chính xác! (+0,75 điểm)"
+             : `Cần xem lại (0đ). Câu đúng là: <strong>${q7Target}</strong>`);
+
+      const q8Target = "Have you had lunch yet?";
+      const q8Ok = q8Widget.getSentence() === q8Target;
+      if (q8Ok) score += 0.75;
+      setQuestionState("card-q8", "fb-q8", q8Ok,
+        q8Ok ? "✓ Chính xác! (+0,75 điểm)"
+             : `Cần xem lại (0đ). Câu đúng là: <strong>${q8Target}</strong>`);
+
+      // PHẦN 3: 6 câu x 0,5đ = 3,0đ
+      const q9Ok = document.getElementById("q9-select").value === "has organized";
+      if (q9Ok) score += 0.5;
+      setQuestionState("card-q9", "fb-q9", q9Ok,
+        q9Ok ? "<strong>Câu 9:</strong> ✓ Chính xác! (+0,5 điểm) — <strong>has organized</strong>"
+             : "<strong>Câu 9:</strong> Cần xem lại (0đ). Đáp án đúng: <strong>has organized</strong> (chủ ngữ số ít Mr. Nam).",
+        true);
+
+      const q10Ok = document.getElementById("q10-select").value === "already";
+      if (q10Ok) score += 0.5;
+      setQuestionState("card-q10", "fb-q10", q10Ok,
+        q10Ok ? "<strong>Câu 10:</strong> ✓ Chính xác! (+0,5 điểm) — <strong>already</strong>"
+              : "<strong>Câu 10:</strong> Cần xem lại (0đ). Đáp án đúng: <strong>already</strong> (đã chuẩn bị xong trước giờ trưa).",
+        true);
+
+      const q11Ok = document.getElementById("q11-select").value === "yet";
+      if (q11Ok) score += 0.5;
+      setQuestionState("card-q11", "fb-q11", q11Ok,
+        q11Ok ? "<strong>Câu 11:</strong> ✓ Chính xác! (+0,5 điểm) — <strong>yet</strong>"
+              : "<strong>Câu 11:</strong> Cần xem lại (0đ). Đáp án đúng: <strong>yet</strong> (đứng cuối câu phủ định 'haven't started ... yet').",
+        true);
+
+      const q12Ok = getRadioValue("q12") === "True";
+      if (q12Ok) score += 0.5;
+      setQuestionState("card-q12", "fb-q12", q12Ok,
+        q12Ok ? "✓ Chính xác! (+0,5 điểm)"
+              : "Cần xem lại (0đ). Đáp án đúng: <strong>True</strong> (trong bài: 'every year since 2021').");
+
+      const q13Ok = getRadioValue("q13") === "False";
+      if (q13Ok) score += 0.5;
+      setQuestionState("card-q13", "fb-q13", q13Ok,
+        q13Ok ? "✓ Chính xác! (+0,5 điểm)"
+              : "Cần xem lại (0đ). Đáp án đúng: <strong>False</strong> (trong bài: 'Tom and Leo still haven't returned').");
+
+      const q14Ok = getRadioValue("q14") === "True";
+      if (q14Ok) score += 0.5;
+      setQuestionState("card-q14", "fb-q14", q14Ok,
+        q14Ok ? "✓ Chính xác! (+0,5 điểm)"
+              : "Cần xem lại (0đ). Đáp án đúng: <strong>True</strong> (trong bài: 'I have been best friends with Mai for three years').");
+
+      // PHẦN 4: 2 câu x 1,0đ = 2,0đ
+      const q15Ok = getRadioValue("q15") === "A";
+      if (q15Ok) score += 1.0;
+      setQuestionState("card-q15", "fb-q15", q15Ok,
+        q15Ok ? "✓ Chính xác! (+1,0 điểm)"
+              : "Cần xem lại (0đ). Đáp án đúng: <strong>A. No, I still haven't finished it. I need more time.</strong>");
+
+      const q16Ok = getRadioValue("q16") === "A";
+      if (q16Ok) score += 1.0;
+      setQuestionState("card-q16", "fb-q16", q16Ok,
+        q16Ok ? "✓ Chính xác! (+1,0 điểm)"
+              : "Cần xem lại (0đ). Đáp án đúng: <strong>A. Because I have just walked in the rain.</strong>");
+
+      // Nhận xét theo thang điểm
+      let comment = "";
+      if (score >= 9) {
+        comment = "Xuất sắc! Em đã hiểu bài rất tốt.";
+      } else if (score >= 7) {
+        comment = "Rất tốt! Em đã nắm được phần lớn nội dung.";
+      } else if (score >= 5) {
+        comment = "Em đã hiểu những ý chính. Hãy xem lại một vài phần nhé.";
+      } else {
+        comment = "Em hãy đọc lại bài và thử thêm một lần nữa nhé.";
+      }
+
+      const name = document.getElementById("studentName").value.trim() || "Học sinh";
+      const cls = document.getElementById("studentClass").value.trim();
+
+      document.getElementById("scoreValue").textContent = `${formatVNNumber(score)}/10`;
+      document.getElementById("resultComment").textContent = comment;
+      document.getElementById("resultStudent").textContent =
+        `Học sinh: ${name}${cls ? " • Lớp: " + cls : ""}`;
+
+      const resultBox = document.getElementById("resultBox");
+      resultBox.classList.add("show");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Modal xác nhận
+    const confirmModal = document.getElementById("confirmModal");
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      if (hasUnansweredQuestions()) {
+        confirmModal.classList.add("show");
+      } else {
+        gradeQuiz();
+      }
+    });
+
+    document.getElementById("modalBackBtn").addEventListener("click", () => {
+      confirmModal.classList.remove("show");
+    });
+
+    document.getElementById("modalSubmitBtn").addEventListener("click", () => {
+      confirmModal.classList.remove("show");
+      gradeQuiz();
+    });
+
+    // Nút Làm lại
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("quizForm").reset();
+      document.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+      document.querySelectorAll(".question-card").forEach((c) => {
+        c.classList.remove("correct", "incorrect");
+      });
+      ["card-q9", "card-q10", "card-q11"].forEach((id) => {
+        document.getElementById(id).style.display = "none";
+      });
+      document.querySelectorAll(".q-feedback").forEach((f) => {
+        f.className = "q-feedback";
+        f.innerHTML = "";
+      });
+      document.getElementById("resultBox").classList.remove("show");
+      q7Widget.reset();
+      q8Widget.reset();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
