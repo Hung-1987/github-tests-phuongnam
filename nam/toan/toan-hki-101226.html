@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Ôn Tập Học Kì I - Môn Toán Lớp 3</title>
+<style>
+  :root {
+    --primary-red: #C62828;
+    --dark-red: #8E0000;
+    --light-red: #FFEBEE;
+    --soft-red: #FFCDD2;
+    --white: #FFFFFF;
+    --bg-gray: #F9F6F6;
+    --text-dark: #222222;
+    --text-muted: #555555;
+    --border-color: #E0CACA;
+    --success-green: #2E7D32;
+    --success-bg: #E8F5E9;
+    --error-red: #C62828;
+    --error-bg: #FFEBEE;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 24px auto;
+    padding: 0 16px 48px;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+    color: var(--white);
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(198, 40, 40, 0.2);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  header p {
+    margin: 0;
+    font-size: 17px;
+    opacity: 0.95;
+  }
+
+  .student-info {
+    background: var(--white);
+    border: 2px solid var(--soft-red);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  @media (max-width: 600px) {
+    .student-info {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .info-group label {
+    font-weight: 700;
+    color: var(--primary-red);
+    font-size: 16px;
+  }
+
+  .info-group input {
+    padding: 10px 14px;
+    font-size: 18px;
+    border: 2px solid #DDD;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .info-group input:focus {
+    border-color: var(--primary-red);
+  }
+
+  .guide-box {
+    background-color: var(--light-red);
+    border-left: 6px solid var(--primary-red);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    font-size: 16px;
+  }
+
+  .question-card {
+    background: var(--white);
+    border: 1.5px solid var(--border-color);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    transition: border-color 0.2s;
+  }
+
+  .question-card.unanswered-highlight {
+    border: 2.5px solid #FF8F00;
+    background-color: #FFFDF7;
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-badge {
+    background-color: var(--primary-red);
+    color: var(--white);
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 16px;
+  }
+
+  .q-point {
+    color: var(--primary-red);
+    font-weight: 700;
+    font-size: 15px;
+    background: var(--light-red);
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+
+  .q-text {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1A1A1A;
+  }
+
+  /* Radio & Checkbox options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid #E5E5E5;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    background: var(--white);
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .option-label:hover {
+    border-color: var(--primary-red);
+    background-color: #FFF8F8;
+  }
+
+  .option-label input[type="radio"],
+  .option-label input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--primary-red);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .option-label:has(input:checked) {
+    border-color: var(--primary-red);
+    background-color: var(--light-red);
+    font-weight: 600;
+  }
+
+  /* True / False Table */
+  .tf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tf-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border: 1.5px solid #EAEAEA;
+    border-radius: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tf-statement {
+    flex: 1;
+    min-width: 220px;
+    font-size: 18px;
+  }
+
+  .tf-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tf-btn {
+    padding: 8px 18px;
+    border: 2px solid #CCC;
+    background: var(--white);
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tf-btn.active-true {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+    color: var(--white);
+  }
+
+  .tf-btn.active-false {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+    color: var(--white);
+  }
+
+  /* Dropdown & Matching */
+  .match-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border: 1.5px solid #EAEAEA;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .match-left {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--text-dark);
+  }
+
+  select.math-select {
+    padding: 10px 14px;
+    font-size: 17px;
+    border: 2px solid #CCC;
+    border-radius: 10px;
+    background-color: var(--white);
+    min-width: 220px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  select.math-select:focus {
+    border-color: var(--primary-red);
+  }
+
+  /* Short Number Input */
+  .number-input-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .number-input-box input[type="text"] {
+    width: 150px;
+    padding: 10px 14px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    border: 2px solid #CCC;
+    border-radius: 10px;
+    outline: none;
+  }
+
+  .number-input-box input[type="text"]:focus {
+    border-color: var(--primary-red);
+  }
+
+  /* Ordering Buttons */
+  .order-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .order-pool, .order-answer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 58px;
+    padding: 12px;
+    border-radius: 12px;
+    align-items: center;
+  }
+
+  .order-pool {
+    background: #F4F4F4;
+    border: 1.5px dashed #BBB;
+  }
+
+  .order-answer {
+    background: var(--light-red);
+    border: 2px solid var(--soft-red);
+  }
+
+  .num-chip {
+    padding: 10px 20px;
+    font-size: 19px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 2px solid var(--primary-red);
+    background: var(--white);
+    color: var(--primary-red);
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+    user-select: none;
+  }
+
+  .num-chip:hover {
+    background: var(--primary-red);
+    color: var(--white);
+  }
+
+  .num-chip.placed {
+    background: var(--primary-red);
+    color: var(--white);
+  }
+
+  .reset-order-btn {
+    align-self: flex-start;
+    padding: 6px 14px;
+    font-size: 15px;
+    background: var(--white);
+    border: 1.5px solid #999;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #444;
+  }
+
+  /* SVG Visual Box */
+  .svg-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 18px;
+    background: #FFFDFD;
+    border: 1.5px solid #F0DADA;
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  /* Feedback per question */
+  .q-feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    display: none;
+  }
+
+  .q-feedback.correct {
+    display: block;
+    background-color: var(--success-bg);
+    color: var(--success-green);
+    border: 1.5px solid #A5D6A7;
+  }
+
+  .q-feedback.incorrect {
+    display: block;
+    background-color: var(--error-bg);
+    color: var(--error-red);
+    border: 1.5px solid #EF9A9A;
+  }
+
+  /* Submit & Result Area */
+  .actions-bar {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .btn-submit {
+    background: var(--primary-red);
+    color: var(--white);
+    border: none;
+    padding: 16px 40px;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-submit:hover {
+    background: var(--dark-red);
+  }
+
+  .btn-submit:active {
+    transform: scale(0.98);
+  }
+
+  .btn-retry {
+    background: var(--white);
+    color: var(--primary-red);
+    border: 2px solid var(--primary-red);
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    display: none;
+  }
+
+  .btn-retry:hover {
+    background: var(--light-red);
+  }
+
+  .result-panel {
+    display: none;
+    background: var(--white);
+    border: 3px solid var(--primary-red);
+    border-radius: 18px;
+    padding: 28px 24px;
+    margin-top: 28px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(198, 40, 40, 0.15);
+  }
+
+  .result-score {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary-red);
+    margin: 8px 0;
+  }
+
+  .result-comment {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+
+  .review-list {
+    text-align: left;
+    background: var(--light-red);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  /* Custom Modal for Unanswered Check */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-box {
+    background: var(--white);
+    border-radius: 16px;
+    max-width: 440px;
+    width: 100%;
+    padding: 24px;
+    text-align: center;
+    border-top: 6px solid var(--primary-red);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+
+  .modal-box h3 {
+    margin: 0 0 12px;
+    color: var(--primary-red);
+    font-size: 22px;
+  }
+
+  .modal-box p {
+    margin: 0 0 20px;
+    font-size: 18px;
+  }
+
+  .modal-btns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .modal-btn-back {
+    padding: 10px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 2px solid var(--primary-red);
+    background: var(--white);
+    color: var(--primary-red);
+    cursor: pointer;
+  }
+
+  .modal-btn-confirm {
+    padding: 10px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: none;
+    background: var(--primary-red);
+    color: var(--white);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Đề Ôn Tập Học Kì I – Toán Lớp 3</h1>
+    <p>Thời gian làm bài gợi ý: 35 phút • Thang điểm: 10 điểm</p>
+  </header>
+
+  <div class="student-info">
+    <div class="info-group">
+      <label for="studentName">Họ và tên học sinh:</label>
+      <input type="text" id="studentName" placeholder="Nhập họ và tên của em...">
+    </div>
+    <div class="info-group">
+      <label for="studentClass">Lớp:</label>
+      <input type="text" id="studentClass" placeholder="Ví dụ: 3A">
+    </div>
+  </div>
+
+  <div class="guide-box">
+    <strong>Hướng dẫn làm bài:</strong> Em hãy đọc kĩ từng câu hỏi, bấm chọn đáp án đúng hoặc điền số thích hợp vào ô trống. Sau khi hoàn thành 10 câu, em bấm nút <strong>Nộp bài</strong> ở cuối trang để xem điểm và lời giải chi tiết nhé!
+  </div>
+
+  <form id="quizForm" onsubmit="return false;">
+
+    <!-- CÂU 1: Trắc nghiệm 1 đáp án (1 điểm) -->
+    <div class="question-card" id="card-q1">
+      <div class="q-header">
+        <span class="q-badge">Câu 1</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Số gồm <strong>7 trăm, 0 chục và 5 đơn vị</strong> được viết là:</div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q1" value="A"> A. 750</label>
+        <label class="option-label"><input type="radio" name="q1" value="B"> B. 705</label>
+        <label class="option-label"><input type="radio" name="q1" value="C"> C. 507</label>
+        <label class="option-label"><input type="radio" name="q1" value="D"> D. 570</label>
+      </div>
+      <div class="q-feedback" id="fb-q1"></div>
+    </div>
+
+    <!-- CÂU 2: Trắc nghiệm 1 đáp án (1 điểm) -->
+    <div class="question-card" id="card-q2">
+      <div class="q-header">
+        <span class="q-badge">Câu 2</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Kết quả của phép tính <strong>124 × 4</strong> là bao nhiêu?</div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q2" value="A"> A. 486</label>
+        <label class="option-label"><input type="radio" name="q2" value="B"> B. 496</label>
+        <label class="option-label"><input type="radio" name="q2" value="C"> C. 481</label>
+        <label class="option-label"><input type="radio" name="q2" value="D"> D. 596</label>
+      </div>
+      <div class="q-feedback" id="fb-q2"></div>
+    </div>
+
+    <!-- CÂU 3: Sắp xếp thứ tự bằng cách bấm chọn (1 điểm) -->
+    <div class="question-card" id="card-q3">
+      <div class="q-header">
+        <span class="q-badge">Câu 3</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Em hãy bấm lần lượt vào các số bên dưới để sắp xếp theo thứ tự <strong>từ bé đến lớn</strong>:</div>
+      <div class="order-container">
+        <div>
+          <div style="font-size: 15px; color: var(--text-muted); margin-bottom: 6px;">Các số cần sắp xếp (bấm để chọn):</div>
+          <div class="order-pool" id="q3-pool">
+            <button type="button" class="num-chip" data-val="638" onclick="selectOrderChip(this)">638</button>
+            <button type="button" class="num-chip" data-val="386" onclick="selectOrderChip(this)">386</button>
+            <button type="button" class="num-chip" data-val="836" onclick="selectOrderChip(this)">836</button>
+            <button type="button" class="num-chip" data-val="368" onclick="selectOrderChip(this)">368</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 15px; color: var(--primary-red); font-weight: 600; margin-bottom: 6px;">Thứ tự của em (từ bé đến lớn):</div>
+          <div class="order-answer" id="q3-answer"></div>
+        </div>
+        <button type="button" class="reset-order-btn" onclick="resetOrderQ3()">↺ Xếp lại từ đầu</button>
+      </div>
+      <div class="q-feedback" id="fb-q3"></div>
+    </div>
+
+    <!-- CÂU 4: Nối cặp bằng Dropdown (1 điểm) -->
+    <div class="question-card" id="card-q4">
+      <div class="q-header">
+        <span class="q-badge">Câu 4</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Em hãy chọn kết quả đúng tương ứng với mỗi phép tính sau:</div>
+      <div class="match-row">
+        <span class="match-left">1) 84 : 4 = ?</span>
+        <select class="math-select" id="q4-1">
+          <option value="">-- Chọn kết quả --</option>
+          <option value="21">21</option>
+          <option value="24">24</option>
+          <option value="42">42</option>
+          <option value="12">12</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <span class="match-left">2) 630 : 7 = ?</span>
+        <select class="math-select" id="q4-2">
+          <option value="">-- Chọn kết quả --</option>
+          <option value="80">80</option>
+          <option value="9">9</option>
+          <option value="90">90</option>
+          <option value="70">70</option>
+        </select>
+      </div>
+      <div class="q-feedback" id="fb-q4"></div>
+    </div>
+
+    <!-- CÂU 5: Điền số ngắn - Đổi đơn vị đo (1 điểm) -->
+    <div class="question-card" id="card-q5">
+      <div class="q-header">
+        <span class="q-badge">Câu 5</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Điền số thích hợp vào ô trống:</div>
+      <div class="number-input-box">
+        <span><strong>3 m 5 cm =</strong></span>
+        <input type="text" id="q5" inputmode="numeric" placeholder="...">
+        <span><strong>cm</strong></span>
+      </div>
+      <div class="q-feedback" id="fb-q5"></div>
+    </div>
+
+    <!-- CÂU 6: Hình học trực quan vẽ bằng SVG + Bấm chọn (1 điểm) -->
+    <div class="question-card" id="card-q6">
+      <div class="q-header">
+        <span class="q-badge">Câu 6</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Quan sát hình vẽ bên dưới. Đã tô màu vào một phần mấy của hình chữ nhật?</div>
+      <div class="svg-wrapper">
+        <svg width="300" height="80" viewBox="0 0 300 80" aria-label="Hình chữ nhật chia thành 5 phần bằng nhau, tô màu 1 phần">
+          <!-- 5 equal parts, each 56px wide -->
+          <rect x="10" y="10" width="56" height="60" fill="#C62828" stroke="#222" stroke-width="2"/>
+          <rect x="66" y="10" width="56" height="60" fill="#FFFFFF" stroke="#222" stroke-width="2"/>
+          <rect x="122" y="10" width="56" height="60" fill="#FFFFFF" stroke="#222" stroke-width="2"/>
+          <rect x="178" y="10" width="56" height="60" fill="#FFFFFF" stroke="#222" stroke-width="2"/>
+          <rect x="234" y="10" width="56" height="60" fill="#FFFFFF" stroke="#222" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q6" value="A"> A. 1/4</label>
+        <label class="option-label"><input type="radio" name="q6" value="B"> B. 1/5</label>
+        <label class="option-label"><input type="radio" name="q6" value="C"> C. 1/6</label>
+        <label class="option-label"><input type="radio" name="q6" value="D"> D. 1/3</label>
+      </div>
+      <div class="q-feedback" id="fb-q6"></div>
+    </div>
+
+    <!-- CÂU 7: Đúng / Sai (1 điểm - mỗi ý 0.5 điểm) -->
+    <div class="question-card" id="card-q7">
+      <div class="q-header">
+        <span class="q-badge">Câu 7</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Quan sát hình vuông ABCD có cạnh dài <strong>6 cm</strong>. Bấm chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho mỗi nhận xét sau:</div>
+      <div class="svg-wrapper">
+        <svg width="220" height="160" viewBox="0 0 220 160" aria-label="Hình vuông ABCD cạnh 6 cm">
+          <rect x="55" y="25" width="110" height="110" fill="#FFEBEE" stroke="#C62828" stroke-width="2.5"/>
+          <!-- Right angle markers -->
+          <polyline points="55,37 67,37 67,25" fill="none" stroke="#C62828" stroke-width="1.5"/>
+          <polyline points="153,25 153,37 165,37" fill="none" stroke="#C62828" stroke-width="1.5"/>
+          <polyline points="55,123 67,123 67,135" fill="none" stroke="#C62828" stroke-width="1.5"/>
+          <polyline points="153,135 153,123 165,123" fill="none" stroke="#C62828" stroke-width="1.5"/>
+          <text x="38" y="24" font-size="16" font-weight="bold" fill="#222">A</text>
+          <text x="170" y="24" font-size="16" font-weight="bold" fill="#222">B</text>
+          <text x="170" y="145" font-size="16" font-weight="bold" fill="#222">C</text>
+          <text x="38" y="145" font-size="16" font-weight="bold" fill="#222">D</text>
+          <text x="90" y="18" font-size="15" font-weight="bold" fill="#C62828">6 cm</text>
+        </svg>
+      </div>
+      <div class="tf-list">
+        <div class="tf-item">
+          <div class="tf-statement">a) Hình vuông ABCD có 4 góc vuông và 4 cạnh bằng nhau.</div>
+          <div class="tf-buttons">
+            <button type="button" class="tf-btn" id="q7a-D" onclick="setTF('q7a', 'D')">Đúng</button>
+            <button type="button" class="tf-btn" id="q7a-S" onclick="setTF('q7a', 'S')">Sai</button>
+          </div>
+        </div>
+        <div class="tf-item">
+          <div class="tf-statement">b) Chu vi hình vuông ABCD là 12 cm.</div>
+          <div class="tf-buttons">
+            <button type="button" class="tf-btn" id="q7b-D" onclick="setTF('q7b', 'D')">Đúng</button>
+            <button type="button" class="tf-btn" id="q7b-S" onclick="setTF('q7b', 'S')">Sai</button>
+          </div>
+        </div>
+      </div>
+      <div class="q-feedback" id="fb-q7"></div>
+    </div>
+
+    <!-- CÂU 8: Giá trị biểu thức (1 điểm) -->
+    <div class="question-card" id="card-q8">
+      <div class="q-header">
+        <span class="q-badge">Câu 8</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Tính giá trị của biểu thức: <strong>150 + 25 × 4</strong></div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q8" value="A"> A. 700</label>
+        <label class="option-label"><input type="radio" name="q8" value="B"> B. 250</label>
+        <label class="option-label"><input type="radio" name="q8" value="C"> C. 179</label>
+        <label class="option-label"><input type="radio" name="q8" value="D"> D. 200</label>
+      </div>
+      <div class="q-feedback" id="fb-q8"></div>
+    </div>
+
+    <!-- CÂU 9: Trắc nghiệm nhiều đáp án (1 điểm) -->
+    <div class="question-card" id="card-q9">
+      <div class="q-header">
+        <span class="q-badge">Câu 9</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">Bấm chọn <strong>TẤT CẢ</strong> các phép chia có dư trong các phép tính dưới đây (có 2 đáp án đúng):</div>
+      <div class="options-grid">
+        <label class="option-label"><input type="checkbox" name="q9" value="A"> A. 29 : 4</label>
+        <label class="option-label"><input type="checkbox" name="q9" value="B"> B. 36 : 6</label>
+        <label class="option-label"><input type="checkbox" name="q9" value="C"> C. 45 : 7</label>
+        <label class="option-label"><input type="checkbox" name="q9" value="D"> D. 54 : 9</label>
+      </div>
+      <div class="q-feedback" id="fb-q9"></div>
+    </div>
+
+    <!-- CÂU 10: Toán có lời văn - Điền số (1 điểm) -->
+    <div class="question-card" id="card-q10">
+      <div class="q-header">
+        <span class="q-badge">Câu 10</span>
+        <span class="q-point">1 điểm</span>
+      </div>
+      <div class="q-text">
+        Một cửa hàng buổi sáng bán được <strong>45 kg</strong> gạo. Buổi chiều bán được số gạo <strong>gấp 2 lần</strong> buổi sáng. Hỏi cả hai buổi cửa hàng đó bán được bao nhiêu ki-lô-gam gạo?
+      </div>
+      <div class="number-input-box">
+        <span><strong>Đáp số:</strong></span>
+        <input type="text" id="q10" inputmode="numeric" placeholder="...">
+        <span><strong>kg gạo</strong></span>
+      </div>
+      <div class="q-feedback" id="fb-q10"></div>
+    </div>
+
+    <div class="actions-bar">
+      <button type="button" class="btn-submit" onclick="handlePreSubmit()">Nộp bài</button>
+      <button type="button" class="btn-retry" id="btnRetry" onclick="resetQuiz()">Làm lại bài</button>
+    </div>
+
+  </form>
+
+  <div class="result-panel" id="resultPanel">
+    <div id="resultStudentInfo" style="font-size: 18px; color: var(--text-muted);"></div>
+    <div class="result-score" id="resultScore">Điểm: 0/10</div>
+    <div class="result-comment" id="resultComment"></div>
+    <div class="review-list" id="reviewList" style="display: none;"></div>
+  </div>
+</div>
+
+<!-- Modal cảnh báo còn câu chưa trả lời -->
+<div class="modal-overlay" id="unansweredModal">
+  <div class="modal-box">
+    <h3>Nhắc nhở</h3>
+    <p>Em vẫn còn câu chưa trả lời. Em có muốn nộp bài không?</p>
+    <div class="modal-btns">
+      <button type="button" class="modal-btn-back" onclick="closeModal()">Quay lại làm tiếp</button>
+      <button type="button" class="modal-btn-confirm" onclick="confirmSubmit()">Vẫn nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // State for Q3 ordering
+  let q3Selected = [];
+
+  function selectOrderChip(btn) {
+    if (btn.classList.contains('placed')) return;
+    const val = btn.getAttribute('data-val');
+    q3Selected.push(val);
+    btn.classList.add('placed');
+    btn.style.opacity = '0.35';
+    btn.style.pointerEvents = 'none';
+    renderQ3Answer();
+  }
+
+  function renderQ3Answer() {
+    const answerBox = document.getElementById('q3-answer');
+    answerBox.innerHTML = '';
+    q3Selected.forEach((val, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'num-chip placed';
+      chip.textContent = (idx + 1) + '. ' + val;
+      answerBox.appendChild(chip);
+    });
+  }
+
+  function resetOrderQ3() {
+    q3Selected = [];
+    document.getElementById('q3-answer').innerHTML = '';
+    const chips = document.querySelectorAll('#q3-pool .num-chip');
+    chips.forEach(c => {
+      c.classList.remove('placed');
+      c.style.opacity = '1';
+      c.style.pointerEvents = 'auto';
+    });
+  }
+
+  // State for Q7 True/False
+  const tfAnswers = { q7a: '', q7b: '' };
+
+  function setTF(key, val) {
+    tfAnswers[key] = val;
+    document.getElementById(key + '-D').classList.remove('active-true');
+    document.getElementById(key + '-S').classList.remove('active-false');
+    if (val === 'D') {
+      document.getElementById(key + '-D').classList.add('active-true');
+    } else {
+      document.getElementById(key + '-S').classList.add('active-false');
+    }
+  }
+
+  function normalizeNum(str) {
+    if (!str) return '';
+    return str.trim().replace(/\s+/g, '').replace(/[.,;!?]+$/g, '');
+  }
+
+  function getUnansweredQuestions() {
+    const unanswered = [];
+    // Q1
+    if (!document.querySelector('input[name="q1"]:checked')) unanswered.push(1);
+    // Q2
+    if (!document.querySelector('input[name="q2"]:checked')) unanswered.push(2);
+    // Q3
+    if (q3Selected.length < 4) unanswered.push(3);
+    // Q4
+    if (!document.getElementById('q4-1').value || !document.getElementById('q4-2').value) unanswered.push(4);
+    // Q5
+    if (!normalizeNum(document.getElementById('q5').value)) unanswered.push(5);
+    // Q6
+    if (!document.querySelector('input[name="q6"]:checked')) unanswered.push(6);
+    // Q7
+    if (!tfAnswers.q7a || !tfAnswers.q7b) unanswered.push(7);
+    // Q8
+    if (!document.querySelector('input[name="q8"]:checked')) unanswered.push(8);
+    // Q9
+    if (document.querySelectorAll('input[name="q9"]:checked').length === 0) unanswered.push(9);
+    // Q10
+    if (!normalizeNum(document.getElementById('q10').value)) unanswered.push(10);
+
+    return unanswered;
+  }
+
+  function handlePreSubmit() {
+    // Clear previous highlights
+    for (let i = 1; i <= 10; i++) {
+      document.getElementById('card-q' + i).classList.remove('unanswered-highlight');
+    }
+
+    const unanswered = getUnansweredQuestions();
+    if (unanswered.length > 0) {
+      unanswered.forEach(num => {
+        document.getElementById('card-q' + num).classList.add('unanswered-highlight');
+      });
+      document.getElementById('unansweredModal').style.display = 'flex';
+    } else {
+      gradeQuiz();
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('unansweredModal').style.display = 'none';
+    const firstUnanswered = document.querySelector('.unanswered-highlight');
+    if (firstUnanswered) {
+      firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function confirmSubmit() {
+    document.getElementById('unansweredModal').style.display = 'none';
+    gradeQuiz();
+  }
+
+  function setFeedback(qNum, isCorrect, message) {
+    const fb = document.getElementById('fb-q' + qNum);
+    fb.className = 'q-feedback ' + (isCorrect ? 'correct' : 'incorrect');
+    fb.innerHTML = (isCorrect ? '✔ Chính xác! ' : '✘ Chưa đúng. ') + message;
+  }
+
+  function formatScoreVN(score) {
+    // Format decimal with comma if needed, e.g., 8.5 -> 8,5
+    return Number.isInteger(score) ? score.toString() : score.toString().replace('.', ',');
+  }
+
+  function gradeQuiz() {
+    let totalScore = 0;
+    const wrongQuestions = [];
+
+    // Remove unanswered highlights
+    for (let i = 1; i <= 10; i++) {
+      document.getElementById('card-q' + i).classList.remove('unanswered-highlight');
+    }
+
+    // Câu 1 (1đ): B. 705
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    if (q1 && q1.value === 'B') {
+      totalScore += 1;
+      setFeedback(1, true, 'Số gồm 7 trăm, 0 chục và 5 đơn vị viết là 705.');
+    } else {
+      wrongQuestions.push('Câu 1');
+      setFeedback(1, false, 'Đáp án đúng là <strong>B. 705</strong> (7 trăm, 0 chục, 5 đơn vị).');
+    }
+
+    // Câu 2 (1đ): B. 496
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    if (q2 && q2.value === 'B') {
+      totalScore += 1;
+      setFeedback(2, true, '124 × 4 = 496.');
+    } else {
+      wrongQuestions.push('Câu 2');
+      setFeedback(2, false, 'Đáp án đúng là <strong>B. 496</strong>.');
+    }
+
+    // Câu 3 (1đ): 368, 386, 638, 836
+    const correctOrder = ['368', '386', '638', '836'];
+    const isQ3Correct = q3Selected.length === 4 && q3Selected.every((v, i) => v === correctOrder[i]);
+    if (isQ3Correct) {
+      totalScore += 1;
+      setFeedback(3, true, 'Thứ tự từ bé đến lớn là: 368, 386, 638, 836.');
+    } else {
+      wrongQuestions.push('Câu 3');
+      setFeedback(3, false, 'Thứ tự đúng từ bé đến lớn là: <strong>368 → 386 → 638 → 836</strong>.');
+    }
+
+    // Câu 4 (1đ - mỗi ý 0.5đ): 84 : 4 = 21; 630 : 7 = 90
+    const q4_1 = document.getElementById('q4-1').value;
+    const q4_2 = document.getElementById('q4-2').value;
+    let q4Score = 0;
+    if (q4_1 === '21') q4Score += 0.5;
+    if (q4_2 === '90') q4Score += 0.5;
+    totalScore += q4Score;
+    if (q4Score === 1) {
+      setFeedback(4, true, '84 : 4 = 21 và 630 : 7 = 90.');
+    } else {
+      wrongQuestions.push('Câu 4');
+      setFeedback(4, false, 'Kết quả đúng là: <strong>84 : 4 = 21</strong> và <strong>630 : 7 = 90</strong>.');
+    }
+
+    // Câu 5 (1đ): 3 m 5 cm = 305 cm
+    const q5Val = normalizeNum(document.getElementById('q5').value);
+    if (q5Val === '305') {
+      totalScore += 1;
+      setFeedback(5, true, '3 m = 300 cm; 300 cm + 5 cm = 305 cm.');
+    } else {
+      wrongQuestions.push('Câu 5');
+      setFeedback(5, false, 'Đáp án đúng là <strong>305</strong> (vì 3 m = 300 cm, cộng thêm 5 cm được 305 cm).');
+    }
+
+    // Câu 6 (1đ): B. 1/5
+    const q6 = document.querySelector('input[name="q6"]:checked');
+    if (q6 && q6.value === 'B') {
+      totalScore += 1;
+      setFeedback(6, true, 'Hình chữ nhật được chia thành 5 phần bằng nhau, đã tô màu 1 phần nên đã tô màu 1/5 hình.');
+    } else {
+      wrongQuestions.push('Câu 6');
+      setFeedback(6, false, 'Đáp án đúng là <strong>B. 1/5</strong> (hình có 5 phần bằng nhau, tô màu 1 phần).');
+    }
+
+    // Câu 7 (1đ - mỗi ý 0.5đ): a) Đúng (D), b) Sai (S)
+    let q7Score = 0;
+    if (tfAnswers.q7a === 'D') q7Score += 0.5;
+    if (tfAnswers.q7b === 'S') q7Score += 0.5;
+    totalScore += q7Score;
+    if (q7Score === 1) {
+      setFeedback(7, true, 'a) Đúng; b) Sai (Chu vi hình vuông cạnh 6 cm là 6 × 4 = 24 cm).');
+    } else {
+      wrongQuestions.push('Câu 7');
+      setFeedback(7, false, 'Đáp án đúng: <strong>a) Đúng</strong>; <strong>b) Sai</strong> (vì chu vi hình vuông cạnh 6 cm là 6 × 4 = 24 cm).');
+    }
+
+    // Câu 8 (1đ): B. 250 (150 + 25 x 4 = 150 + 100 = 250)
+    const q8 = document.querySelector('input[name="q8"]:checked');
+    if (q8 && q8.value === 'B') {
+      totalScore += 1;
+      setFeedback(8, true, 'Ta tính phép nhân trước: 150 + 25 × 4 = 150 + 100 = 250.');
+    } else {
+      wrongQuestions.push('Câu 8');
+      setFeedback(8, false, 'Đáp án đúng là <strong>B. 250</strong> (thực hiện phép nhân trước: 25 × 4 = 100, sau đó 150 + 100 = 250).');
+    }
+
+    // Câu 9 (1đ): A (29 : 4 = 7 dư 1) và C (45 : 7 = 6 dư 3)
+    const q9Checked = Array.from(document.querySelectorAll('input[name="q9"]:checked')).map(el => el.value).sort();
+    const isQ9Correct = q9Checked.length === 2 && q9Checked[0] === 'A' && q9Checked[1] === 'C';
+    if (isQ9Correct) {
+      totalScore += 1;
+      setFeedback(9, true, '29 : 4 = 7 (dư 1) và 45 : 7 = 6 (dư 3) là hai phép chia có dư.');
+    } else {
+      wrongQuestions.push('Câu 9');
+      setFeedback(9, false, 'Đáp án đúng là <strong>A. 29 : 4</strong> (dư 1) và <strong>C. 45 : 7</strong> (dư 3).');
+    }
+
+    // Câu 10 (1đ): Buổi chiều: 45 x 2 = 90 kg; Cả hai buổi: 45 + 90 = 135 kg
+    const q10Val = normalizeNum(document.getElementById('q10').value);
+    if (q10Val === '135') {
+      totalScore += 1;
+      setFeedback(10, true, 'Buổi chiều bán được 45 × 2 = 90 (kg). Cả hai buổi bán được 45 + 90 = 135 (kg).');
+    } else {
+      wrongQuestions.push('Câu 10');
+      setFeedback(10, false, 'Đáp án đúng là <strong>135</strong> (Buổi chiều: 45 × 2 = 90 kg; Cả hai buổi: 45 + 90 = 135 kg).');
+    }
+
+    // Display final result
+    const name = document.getElementById('studentName').value.trim();
+    const cls = document.getElementById('studentClass').value.trim();
+    const infoEl = document.getElementById('resultStudentInfo');
+    if (name || cls) {
+      infoEl.textContent = `Học sinh: ${name || 'Chưa nhập tên'} ${cls ? '– Lớp: ' + cls : ''}`;
+    } else {
+      infoEl.textContent = 'Kết quả bài làm của em';
+    }
+
+    document.getElementById('resultScore').textContent = `Điểm: ${formatScoreVN(totalScore)}/10`;
+
+    let comment = '';
+    if (totalScore >= 9) {
+      comment = 'Xuất sắc! Em đã hiểu bài rất tốt.';
+    } else if (totalScore >= 7) {
+      comment = 'Rất tốt! Em đã nắm được phần lớn nội dung.';
+    } else if (totalScore >= 5) {
+      comment = 'Em đã hiểu những ý chính. Hãy xem lại một vài phần nhé.';
+    } else {
+      comment = 'Em hãy đọc lại bài và thử thêm một lần nữa nhé.';
+    }
+    document.getElementById('resultComment').textContent = comment;
+
+    const reviewList = document.getElementById('reviewList');
+    if (wrongQuestions.length > 0) {
+      reviewList.style.display = 'block';
+      reviewList.innerHTML = '<strong>Các câu em cần xem lại:</strong> ' + wrongQuestions.join(', ') + '.';
+    } else {
+      reviewList.style.display = 'none';
+    }
+
+    const resultPanel = document.getElementById('resultPanel');
+    resultPanel.style.display = 'block';
+    document.getElementById('btnRetry').style.display = 'inline-block';
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetQuiz() {
+    document.getElementById('quizForm').reset();
+    resetOrderQ3();
+    tfAnswers.q7a = '';
+    tfAnswers.q7b = '';
+    document.querySelectorAll('.tf-btn').forEach(b => {
+      b.classList.remove('active-true', 'active-false');
+    });
+    for (let i = 1; i <= 10; i++) {
+      const fb = document.getElementById('fb-q' + i);
+      fb.style.display = 'none';
+      fb.className = 'q-feedback';
+      document.getElementById('card-q' + i).classList.remove('unanswered-highlight');
+    }
+    document.getElementById('resultPanel').style.display = 'none';
+    document.getElementById('btnRetry').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
