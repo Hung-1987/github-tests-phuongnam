@@ -1,162 +1,32 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ôn Tập Kiểm Tra - Lớp 3 & Lớp 5</title>
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=A9VXoYJQpAY6cJ2ejoFYGLti8BmwUetevauno6w-S0iBlNiWRBozg11k89u-hwLs34QwNRLJo6G3urtzLcFzMP8cfQ2J0GxSX8h1_GxtUN21_y7mivrq1Wzjl6EKzYAQkNHk_DNQ9rCR9rh6EBBl_aCQKsXGjakjTjbwWu1l2R0Ju5oNZtXDlQK-BQ68ThxvafpmBkuLaQOSoyysco6BCn7DWVZ50HF91tz7K55bOqislMJydXyQYcLVZwa4rFBkZXZcwLIHHsIm5k_DWhs3NDxs4U7p1KiXW14ijHd0ayHSDAL0KENHSSLehDH2Yck1" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNFlUWmpZbUpqWkdJd1pqTXdaalEyTURBd05qWXpNV05oWW1FeE5XTmlOVEEwTmpZeU4yVXhNV1l4T0RJMk5UUVNDeElIRU5YMzNaSHVCaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f0f4f8;
-      color: #1e293b;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 24px 16px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 720px;
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 32px 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    header h1 {
-      font-size: 1.75rem;
-      color: #0f172a;
-      margin-bottom: 8px;
-    }
-
-    header p {
-      font-size: 1rem;
-      color: #475569;
-    }
-
-    .grade-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .grade-card {
-      border-radius: 14px;
-      padding: 22px 18px;
-      border: 2px solid #e2e8f0;
-      background: #f8fafc;
-    }
-
-    .grade-card.g3 {
-      border-color: #93c5fd;
-      background: #eff6ff;
-    }
-
-    .grade-card.g5 {
-      border-color: #86efac;
-      background: #f0fdf4;
-    }
-
-    .grade-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .grade-card.g3 h2 {
-      color: #1d4ed8;
-    }
-
-    .grade-card.g5 h2 {
-      color: #15803d;
-    }
-
-    .test-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .test-link {
-      display: block;
-      text-decoration: none;
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-      text-align: center;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-
-    .g3 .test-link {
-      background: #2563eb;
-      color: #ffffff;
-    }
-
-    .g5 .test-link {
-      background: #16a34a;
-      color: #ffffff;
-    }
-
-    .test-link:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .note {
-      margin-top: 24px;
-      font-size: 0.9rem;
-      color: #64748b;
-      text-align: center;
-      line-height: 1.5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài kiểm tra của Nam và Phương</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f7fb; margin: 0;
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .wrap { text-align: center; padding: 24px; }
+  h1 { color: #1f4e8c; margin-bottom: 8px; }
+  p { color: #555; margin-bottom: 32px; }
+  .row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  a.btn { display: block; width: 200px; padding: 28px 16px; border-radius: 16px;
+          text-decoration: none; color: #fff; font-size: 24px; font-weight: 600;
+          box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  a.nam { background: #2f80ed; }
+  a.phuong { background: #e0569a; }
+  a.btn:hover { opacity: .88; }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Góc Ôn Tập Tại Nhà</h1>
-      <p>Các con chọn khối lớp và bài ôn tập bên dưới nhé!</p>
-    </header>
-
-    <div class="grade-grid">
-      <!-- KHỐI 3 -->
-      <section class="grade-card g3">
-        <h2>📘 Lớp 3</h2>
-        <div class="test-list">
-          <a class="test-link" href="grade-3/semester-1-review.html">Ôn tập Học kỳ 1 - Đề 1</a>
-          <!-- Thêm bài mới bằng cách copy dòng <a> ở trên và đổi đường dẫn + tên bài -->
-        </div>
-      </section>
-
-      <!-- KHỐI 5 -->
-      <section class="grade-card g5">
-        <h2>📗 Lớp 5</h2>
-        <div class="test-list">
-          <a class="test-link" href="grade-5/semester-1-review.html">Ôn tập Học kỳ 1 - Đề 1</a>
-          <!-- Thêm bài mới bằng cách copy dòng <a> ở trên và đổi đường dẫn + tên bài -->
-        </div>
-      </section>
-    </div>
-
-    <p class="note">
-      Chúc các con ôn bài thật tốt! Nếu bấm vào không mở được, các con báo ba mẹ kiểm tra lại đường dẫn nhé.
-    </p>
+<div class="wrap">
+  <h1>📚 Bài kiểm tra</h1>
+  <p>Con chọn tên của mình nhé</p>
+  <div class="row">
+    <a class="btn nam" href="nam/">Nam</a>
+    <a class="btn phuong" href="phuong/">Phương</a>
   </div>
+</div>
 </body>
 </html>
