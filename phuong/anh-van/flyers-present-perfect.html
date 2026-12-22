@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Từ vựng & Dấu hiệu Present Perfect (A2 Flyers)</title>
+<style>
+  :root {
+    --red: #c62828;
+    --red-dark: #8e0000;
+    --red-light: #ffebee;
+    --red-soft: #ffcdd2;
+    --bg: #fff8f8;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --muted: #666666;
+    --ok: #2e7d32;
+    --ok-bg: #e8f5e9;
+    --err: #c62828;
+    --err-bg: #ffebee;
+    --border: #f0d0d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    padding: 22px 24px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(198,40,40,0.2);
+    margin-bottom: 18px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+  header p { margin: 0; opacity: 0.95; font-size: 0.98rem; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+  }
+  .student-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+  }
+  .student-info label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: var(--red-dark);
+  }
+  .student-info input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  .student-info input:focus { outline: none; border-color: var(--red); }
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid var(--red-soft);
+    padding-bottom: 8px;
+    margin: 0 0 14px;
+    color: var(--red);
+    font-size: 1.18rem;
+    font-weight: 700;
+  }
+  .pts {
+    background: var(--red-light);
+    color: var(--red-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .tip-box {
+    background: #fff5f5;
+    border-left: 5px solid var(--red);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+  .q-item {
+    padding: 12px 14px;
+    border: 1.5px solid #f3e0e0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .q-item.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .q-item.wrong { border-color: var(--err); background: var(--err-bg); }
+  .q-text { font-weight: 600; margin-bottom: 8px; }
+  select {
+    padding: 9px 12px;
+    font-size: 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    min-width: 170px;
+    cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--red); }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .options.inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fff;
+    font-size: 0.98rem;
+  }
+  .opt-label:hover {
+    border-color: var(--red);
+    background: var(--red-light);
+  }
+  .opt-label input {
+    accent-color: var(--red);
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+  .v3-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .v3-item {
+    border: 1.5px solid #f3e0e0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v3-item.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .v3-item.wrong { border-color: var(--err); background: var(--err-bg); }
+  .v3-item select { min-width: 100%; }
+  .feedback {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: none;
+  }
+  .q-item.correct .feedback, .v3-item.correct .feedback { display: block; color: var(--ok); }
+  .q-item.wrong .feedback, .v3-item.wrong .feedback { display: block; color: var(--err); }
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 22px 0;
+  }
+  button {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-submit {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(198,40,40,0.3);
+  }
+  .btn-reset {
+    background: #fff;
+    color: var(--red);
+    border: 2px solid var(--red);
+  }
+  #resultBox {
+    display: none;
+    background: #fff;
+    border: 3px solid var(--red);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .score-big {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--red);
+    margin: 4px 0;
+  }
+  .comment {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 8px 0 0;
+  }
+  .review-list {
+    margin-top: 12px;
+    text-align: left;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    .student-info { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">A2 Flyers • Ôn tập Từ vựng</div>
+    <h1>Present Perfect: Từ vựng & Dấu hiệu nhận biết</h1>
+    <p>Luyện nhanh động từ cột 3 (V3/ed) và các từ khóa thời gian (<em>already, yet, just, ever, never, since, for</em>). Tổng điểm: <strong>10 điểm</strong>.</p>
+  </header>
+
+  <div class="card">
+    <div class="student-info">
+      <div>
+        <label for="studentName">Họ và tên học sinh:</label>
+        <input type="text" id="studentName" placeholder="Nhập họ tên của em...">
+      </div>
+      <div>
+        <label for="studentClass">Lớp:</label>
+        <input type="text" id="studentClass" placeholder="Ví dụ: 5A">
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 1: Từ khóa dấu hiệu (Signal Words)</span>
+      <span class="pts">3,0 điểm (6 × 0,5đ)</span>
+    </div>
+    <div class="tip-box">
+      <strong>Ghi nhớ nhanh:</strong>
+      <strong>already</strong> (rồi - khẳng định) • <strong>yet</strong> (chưa - phủ định/câu hỏi, cuối câu) • <strong>just</strong> (vừa mới) • <strong>ever</strong> (đã từng - câu hỏi) • <strong>never</strong> (chưa bao giờ) • <strong>since</strong> (+ mốc thời gian) • <strong>for</strong> (+ khoảng thời gian).
+    </div>
+
+    <div class="q-item" id="box-q1">
+      <div class="q-text">1. Have you finished your homework ______?</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q1" value="yet"> yet</label>
+        <label class="opt-label"><input type="radio" name="q1" value="already"> already</label>
+        <label class="opt-label"><input type="radio" name="q1" value="never"> never</label>
+      </div>
+      <div class="feedback" id="fb-q1"></div>
+    </div>
+
+    <div class="q-item" id="box-q2">
+      <div class="q-text">2. Holly has ______ tidied her bedroom. It looks great now!</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q2" value="yet"> yet</label>
+        <label class="opt-label"><input type="radio" name="q2" value="already"> already</label>
+        <label class="opt-label"><input type="radio" name="q2" value="ever"> ever</label>
+      </div>
+      <div class="feedback" id="fb-q2"></div>
+    </div>
+
+    <div class="q-item" id="box-q3">
+      <div class="q-text">3. Have you ______ played the drums?</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q3" value="ever"> ever</label>
+        <label class="opt-label"><input type="radio" name="q3" value="just"> just</label>
+        <label class="opt-label"><input type="radio" name="q3" value="since"> since</label>
+      </div>
+      <div class="feedback" id="fb-q3"></div>
+    </div>
+
+    <div class="q-item" id="box-q4">
+      <div class="q-text">4. We have lived in this house ______ 2020.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q4" value="for"> for</label>
+        <label class="opt-label"><input type="radio" name="q4" value="since"> since</label>
+        <label class="opt-label"><input type="radio" name="q4" value="yet"> yet</label>
+      </div>
+      <div class="feedback" id="fb-q4"></div>
+    </div>
+
+    <div class="q-item" id="box-q5">
+      <div class="q-text">5. Harry has played the violin ______ two years.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q5" value="since"> since</label>
+        <label class="opt-label"><input type="radio" name="q5" value="for"> for</label>
+        <label class="opt-label"><input type="radio" name="q5" value="never"> never</label>
+      </div>
+      <div class="feedback" id="fb-q5"></div>
+    </div>
+
+    <div class="q-item" id="box-q6">
+      <div class="q-text">6. I have ______ seen a broken fridge like that before!</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q6" value="yet"> yet</label>
+        <label class="opt-label"><input type="radio" name="q6" value="ever"> ever</label>
+        <label class="opt-label"><input type="radio" name="q6" value="never"> never</label>
+      </div>
+      <div class="feedback" id="fb-q6"></div>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 2: Chọn động từ cột 3 (Past Participle – V3/ed)</span>
+      <span class="pts">4,0 điểm (8 × 0,5đ)</span>
+    </div>
+    <p>Chọn đúng dạng quá khứ phân từ (V3) của mỗi động từ:</p>
+    <div class="v3-grid">
+      <div class="v3-item" id="box-q7">
+        <strong>7. see → ?</strong>
+        <select id="q7">
+          <option value="">-- Chọn V3 --</option>
+          <option value="saw">saw</option>
+          <option value="seen">seen</option>
+          <option value="seeing">seeing</option>
+        </select>
+        <div class="feedback" id="fb-q7"></div>
+      </div>
+
+      <div class="v3-item" id="box-q8">
+        <strong>8. break → ?</strong>
+        <select id="q8">
+          <option value="">-- Chọn V3 --</option>
+          <option value="broke">broke</option>
+          <option value="breaked">breaked</option>
+          <option value="broken">broken</option>
+        </select>
+        <div class="feedback" id="fb-q8"></div>
+      </div>
+
+      <div class="v3-item" id="box-q9">
+        <strong>9. write → ?</strong>
+        <select id="q9">
+          <option value="">-- Chọn V3 --</option>
+          <option value="wrote">wrote</option>
+          <option value="written">written</option>
+          <option value="writed">writed</option>
+        </select>
+        <div class="feedback" id="fb-q9"></div>
+      </div>
+
+      <div class="v3-item" id="box-q10">
+        <strong>10. eat → ?</strong>
+        <select id="q10">
+          <option value="">-- Chọn V3 --</option>
+          <option value="ate">ate</option>
+          <option value="eaten">eaten</option>
+          <option value="eating">eating</option>
+        </select>
+        <div class="feedback" id="fb-q10"></div>
+      </div>
+
+      <div class="v3-item" id="box-q11">
+        <strong>11. go → ?</strong>
+        <select id="q11">
+          <option value="">-- Chọn V3 --</option>
+          <option value="went">went</option>
+          <option value="gone">gone</option>
+          <option value="going">going</option>
+        </select>
+        <div class="feedback" id="fb-q11"></div>
+      </div>
+
+      <div class="v3-item" id="box-q12">
+        <strong>12. find → ?</strong>
+        <select id="q12">
+          <option value="">-- Chọn V3 --</option>
+          <option value="finded">finded</option>
+          <option value="found">found</option>
+          <option value="founds">founds</option>
+        </select>
+        <div class="feedback" id="fb-q12"></div>
+      </div>
+
+      <div class="v3-item" id="box-q13">
+        <strong>13. take → ?</strong>
+        <select id="q13">
+          <option value="">-- Chọn V3 --</option>
+          <option value="took">took</option>
+          <option value="taken">taken</option>
+          <option value="taked">taked</option>
+        </select>
+        <div class="feedback" id="fb-q13"></div>
+      </div>
+
+      <div class="v3-item" id="box-q14">
+        <strong>14. do → ?</strong>
+        <select id="q14">
+          <option value="">-- Chọn V3 --</option>
+          <option value="did">did</option>
+          <option value="doing">doing</option>
+          <option value="done">done</option>
+        </select>
+        <div class="feedback" id="fb-q14"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 3: Chọn từ đúng theo ngữ cảnh</span>
+      <span class="pts">3,0 điểm (6 × 0,5đ)</span>
+    </div>
+
+    <div class="q-item" id="box-q15">
+      <div class="q-text">15. Mum has ______ her keys. She can't open the door!</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q15" value="lost"> lost</label>
+        <label class="opt-label"><input type="radio" name="q15" value="lose"> lose</label>
+        <label class="opt-label"><input type="radio" name="q15" value="losing"> losing</label>
+      </div>
+      <div class="feedback" id="fb-q15"></div>
+    </div>
+
+    <div class="q-item" id="box-q16">
+      <div class="q-text">16. Dad has just ______ a new shampoo for the bathroom.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q16" value="buy"> buy</label>
+        <label class="opt-label"><input type="radio" name="q16" value="bought"> bought</label>
+        <label class="opt-label"><input type="radio" name="q16" value="buyed"> buyed</label>
+      </div>
+      <div class="feedback" id="fb-q16"></div>
+    </div>
+
+    <div class="q-item" id="box-q17">
+      <div class="q-text">17. Have you ______ your bed yet?</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q17" value="make"> make</label>
+        <label class="opt-label"><input type="radio" name="q17" value="made"> made</label>
+        <label class="opt-label"><input type="radio" name="q17" value="maked"> maked</label>
+      </div>
+      <div class="feedback" id="fb-q17"></div>
+    </div>
+
+    <div class="q-item" id="box-q18">
+      <div class="q-text">18. Emma has ______ all her milk! The glass is empty.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q18" value="drunk"> drunk</label>
+        <label class="opt-label"><input type="radio" name="q18" value="drank"> drank</label>
+        <label class="opt-label"><input type="radio" name="q18" value="drink"> drink</label>
+      </div>
+      <div class="feedback" id="fb-q18"></div>
+    </div>
+
+    <div class="q-item" id="box-q19">
+      <div class="q-text">19. We haven't cleaned the cooker ______ last week.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q19" value="for"> for</label>
+        <label class="opt-label"><input type="radio" name="q19" value="since"> since</label>
+        <label class="opt-label"><input type="radio" name="q19" value="already"> already</label>
+      </div>
+      <div class="feedback" id="fb-q19"></div>
+    </div>
+
+    <div class="q-item" id="box-q20">
+      <div class="q-text">20. William has ______ finished playing chess with his friend.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q20" value="just"> just</label>
+        <label class="opt-label"><input type="radio" name="q20" value="yet"> yet</label>
+        <label class="opt-label"><input type="radio" name="q20" value="for"> for</label>
+      </div>
+      <div class="feedback" id="fb-q20"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-submit" onclick="submitQuiz()">Nộp bài & Chấm điểm</button>
+    <button type="button" class="btn-reset" onclick="resetQuiz()">Làm lại</button>
+  </div>
+
+  <div id="resultBox">
+    <div id="studentDisplay" style="font-weight:600;color:#555;"></div>
+    <div class="score-big" id="scoreText">0/10</div>
+    <div class="comment" id="commentText"></div>
+    <div class="review-list" id="reviewText"></div>
+  </div>
+</div>
+
+<script>
+const answers = {
+  q1: { type: "radio", ans: "yet", exp: "yet dùng ở cuối câu hỏi (chưa?)." },
+  q2: { type: "radio", ans: "already", exp: "already dùng trong câu khẳng định (đã... rồi)." },
+  q3: { type: "radio", ans: "ever", exp: "ever dùng trong câu hỏi (đã từng)." },
+  q4: { type: "radio", ans: "since", exp: "since + mốc thời gian (2020)." },
+  q5: { type: "radio", ans: "for", exp: "for + khoảng thời gian (two years)." },
+  q6: { type: "radio", ans: "never", exp: "never = chưa bao giờ." },
+  q7: { type: "select", ans: "seen", exp: "see – saw – seen" },
+  q8: { type: "select", ans: "broken", exp: "break – broke – broken" },
+  q9: { type: "select", ans: "written", exp: "write – wrote – written" },
+  q10: { type: "select", ans: "eaten", exp: "eat – ate – eaten" },
+  q11: { type: "select", ans: "gone", exp: "go – went – gone" },
+  q12: { type: "select", ans: "found", exp: "find – found – found" },
+  q13: { type: "select", ans: "taken", exp: "take – took – taken" },
+  q14: { type: "select", ans: "done", exp: "do – did – done" },
+  q15: { type: "radio", ans: "lost", exp: "lose – lost – lost." },
+  q16: { type: "radio", ans: "bought", exp: "buy – bought – bought." },
+  q17: { type: "radio", ans: "made", exp: "make – made – made." },
+  q18: { type: "radio", ans: "drunk", exp: "drink – drank – drunk." },
+  q19: { type: "radio", ans: "since", exp: "since + mốc thời gian (last week)." },
+  q20: { type: "radio", ans: "just", exp: "just = vừa mới." }
+};
+
+function getVal(id, type) {
+  if (type === "select") return document.getElementById(id).value.trim();
+  const checked = document.querySelector('input[name="' + id + '"]:checked');
+  return checked ? checked.value : "";
+}
+
+function submitQuiz() {
+  const keys = Object.keys(answers);
+  let unanswered = 0;
+  for (const k of keys) {
+    if (!getVal(k, answers[k].type)) unanswered++;
+  }
+  if (unanswered > 0) {
+    const ok = confirm("Em vẫn còn " + unanswered + " câu chưa trả lời. Em có muốn nộp bài không?");
+    if (!ok) return;
+  }
+
+  let score = 0;
+  let wrongList = [];
+  for (const k of keys) {
+    const item = answers[k];
+    const userVal = getVal(k, item.type);
+    const box = document.getElementById("box-" + k);
+    const fb = document.getElementById("fb-" + k);
+    box.classList.remove("correct", "wrong");
+    if (userVal.toLowerCase() === item.ans.toLowerCase()) {
+      score += 0.5;
+      box.classList.add("correct");
+      fb.textContent = "Đúng rồi! " + item.exp;
+    } else {
+      box.classList.add("wrong");
+      fb.textContent = "Chưa đúng. Đáp án: " + item.ans + " (" + item.exp + ")";
+      wrongList.push(k.replace("q", "Câu "));
+    }
+  }
+
+  const scoreStr = score.toFixed(1).replace(".0", "").replace(".", ",");
+  let comment = "";
+  if (score >= 9) comment = "Xuất sắc! Em đã hiểu bài rất tốt.";
+  else if (score >= 7) comment = "Rất tốt! Em đã nắm được phần lớn nội dung.";
+  else if (score >= 5) comment = "Em đã hiểu những ý chính. Hãy xem lại một vài phần nhé.";
+  else comment = "Em hãy đọc lại bài và thử thêm một lần nữa nhé.";
+
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  document.getElementById("studentDisplay").textContent =
+    (name ? "Học sinh: " + name : "Bài làm") + (cls ? " • Lớp: " + cls : "");
+  document.getElementById("scoreText").textContent = "Điểm: " + scoreStr + "/10";
+  document.getElementById("commentText").textContent = comment;
+  document.getElementById("reviewText").textContent = wrongList.length
+    ? "Các câu cần xem lại: " + wrongList.join(", ")
+    : "Tuyệt vời! Em không sai câu nào cả!";
+  const res = document.getElementById("resultBox");
+  res.style.display = "block";
+  res.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  for (const k of Object.keys(answers)) {
+    const item = answers[k];
+    if (item.type === "select") document.getElementById(k).value = "";
+    else {
+      document.querySelectorAll('input[name="' + k + '"]').forEach(el => el.checked = false);
+    }
+    const box = document.getElementById("box-" + k);
+    box.classList.remove("correct", "wrong");
+    document.getElementById("fb-" + k).textContent = "";
+  }
+  document.getElementById("resultBox").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>

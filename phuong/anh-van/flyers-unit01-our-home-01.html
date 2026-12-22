@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2 Flyers Practice – Unit 1: Our Home (Đề 1)</title>
+<style>
+  :root {
+    --red: #c62828;
+    --red-dark: #8e0000;
+    --red-light: #ffebee;
+    --red-soft: #ffcdd2;
+    --bg: #fff8f8;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --muted: #666666;
+    --ok: #2e7d32;
+    --ok-bg: #e8f5e9;
+    --err: #c62828;
+    --err-bg: #ffebee;
+    --border: #f0d0d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    padding: 22px 24px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(198,40,40,0.2);
+    margin-bottom: 18px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+  header p { margin: 0; opacity: 0.95; font-size: 0.98rem; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+  }
+  .student-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+  }
+  .student-info label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: var(--red-dark);
+  }
+  .student-info input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  .student-info input:focus {
+    outline: none;
+    border-color: var(--red);
+  }
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid var(--red-soft);
+    padding-bottom: 8px;
+    margin: 0 0 14px;
+    color: var(--red);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .pts {
+    background: var(--red-light);
+    color: var(--red-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--red-light);
+    border: 1.5px dashed var(--red);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .word-chip {
+    background: #fff;
+    border: 1px solid var(--red-soft);
+    color: var(--red-dark);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .q-item {
+    padding: 12px 14px;
+    border: 1.5px solid #f3e0e0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fff;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .q-item.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .q-item.wrong { border-color: var(--err); background: var(--err-bg); }
+  .q-text { font-weight: 600; margin-bottom: 8px; }
+  select {
+    padding: 9px 12px;
+    font-size: 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    min-width: 170px;
+    cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--red); }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .options.inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fff;
+    font-size: 0.98rem;
+    transition: all 0.15s;
+  }
+  .opt-label:hover {
+    border-color: var(--red);
+    background: var(--red-light);
+  }
+  .opt-label input {
+    accent-color: var(--red);
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+  .reading-box {
+    background: #fff5f5;
+    border-left: 5px solid var(--red);
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 1.02rem;
+  }
+  .reading-box p { margin: 0 0 10px; }
+  .reading-box p:last-child { margin-bottom: 0; }
+  .feedback {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: none;
+  }
+  .q-item.correct .feedback { display: block; color: var(--ok); }
+  .q-item.wrong .feedback { display: block; color: var(--err); }
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 22px 0;
+  }
+  button {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  button:active { transform: scale(0.98); }
+  .btn-submit {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(198,40,40,0.3);
+  }
+  .btn-reset {
+    background: #fff;
+    color: var(--red);
+    border: 2px solid var(--red);
+  }
+  #resultBox {
+    display: none;
+    background: #fff;
+    border: 3px solid var(--red);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .score-big {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--red);
+    margin: 4px 0;
+  }
+  .comment {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 8px 0 0;
+  }
+  .review-list {
+    margin-top: 12px;
+    text-align: left;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    .student-info { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">A2 Flyers Practice • Đề 1</div>
+    <h1>Unit 1: Our Home (Ngôi nhà của chúng em)</h1>
+    <p>Hoàn thành cả 4 phần bên dưới và bấm <strong>Nộp bài</strong> để xem điểm ngay nhé! (Tổng điểm: 10 điểm)</p>
+  </header>
+
+  <div class="card">
+    <div class="student-info">
+      <div>
+        <label for="studentName">Họ và tên học sinh:</label>
+        <input type="text" id="studentName" placeholder="Nhập họ tên của em...">
+      </div>
+      <div>
+        <label for="studentClass">Lớp:</label>
+        <input type="text" id="studentClass" placeholder="Ví dụ: 5A">
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 1: Vocabulary & Definitions (Từ vựng & Định nghĩa)</span>
+      <span class="pts">2,0 điểm (4 × 0,5đ)</span>
+    </div>
+    <p>Chọn từ đúng trong danh sách cho mỗi mô tả sau (theo dạng <em>Flyers Reading & Writing Part 1</em>):</p>
+    <div class="word-bank">
+      <span class="word-chip">bin</span>
+      <span class="word-chip">mirror</span>
+      <span class="word-chip">shampoo</span>
+      <span class="word-chip">fridge</span>
+      <span class="word-chip">drums</span>
+      <span class="word-chip">oven</span>
+      <span class="word-chip">violin</span>
+      <span class="word-chip">telephone</span>
+    </div>
+
+    <div class="q-item" id="box-q1">
+      <div class="q-text">1. You put dirty paper and old things in this in the kitchen.</div>
+      <select id="q1">
+        <option value="">-- Chọn từ --</option>
+        <option value="bin">bin</option>
+        <option value="mirror">mirror</option>
+        <option value="shampoo">shampoo</option>
+        <option value="fridge">fridge</option>
+        <option value="drums">drums</option>
+        <option value="oven">oven</option>
+        <option value="violin">violin</option>
+        <option value="telephone">telephone</option>
+      </select>
+      <div class="feedback" id="fb-q1"></div>
+    </div>
+
+    <div class="q-item" id="box-q2">
+      <div class="q-text">2. You look in this in the bathroom when you comb your hair.</div>
+      <select id="q2">
+        <option value="">-- Chọn từ --</option>
+        <option value="bin">bin</option>
+        <option value="mirror">mirror</option>
+        <option value="shampoo">shampoo</option>
+        <option value="fridge">fridge</option>
+        <option value="drums">drums</option>
+        <option value="oven">oven</option>
+        <option value="violin">violin</option>
+        <option value="telephone">telephone</option>
+      </select>
+      <div class="feedback" id="fb-q2"></div>
+    </div>
+
+    <div class="q-item" id="box-q3">
+      <div class="q-text">3. You find this in a bottle in the bathroom and use it to wash your hair.</div>
+      <select id="q3">
+        <option value="">-- Chọn từ --</option>
+        <option value="bin">bin</option>
+        <option value="mirror">mirror</option>
+        <option value="shampoo">shampoo</option>
+        <option value="fridge">fridge</option>
+        <option value="drums">drums</option>
+        <option value="oven">oven</option>
+        <option value="violin">violin</option>
+        <option value="telephone">telephone</option>
+      </select>
+      <div class="feedback" id="fb-q3"></div>
+    </div>
+
+    <div class="q-item" id="box-q4">
+      <div class="q-text">4. You keep cold food and milk inside this so it stays fresh.</div>
+      <select id="q4">
+        <option value="">-- Chọn từ --</option>
+        <option value="bin">bin</option>
+        <option value="mirror">mirror</option>
+        <option value="shampoo">shampoo</option>
+        <option value="fridge">fridge</option>
+        <option value="drums">drums</option>
+        <option value="oven">oven</option>
+        <option value="violin">violin</option>
+        <option value="telephone">telephone</option>
+      </select>
+      <div class="feedback" id="fb-q4"></div>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 2: Grammar & Vocabulary (Đại từ bất định & Tính từ)</span>
+      <span class="pts">3,0 điểm (6 × 0,5đ)</span>
+    </div>
+    <p>Bấm chọn đáp án đúng nhất để hoàn thành mỗi câu:</p>
+
+    <div class="q-item" id="box-q5">
+      <div class="q-text">5. Where is Harry? I can't find him ______.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q5" value="anywhere"> anywhere</label>
+        <label class="opt-label"><input type="radio" name="q5" value="somewhere"> somewhere</label>
+        <label class="opt-label"><input type="radio" name="q5" value="everywhere"> everywhere</label>
+      </div>
+      <div class="feedback" id="fb-q5"></div>
+    </div>
+
+    <div class="q-item" id="box-q6">
+      <div class="q-text">6. There is ______ to do today. I'm really bored!</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q6" value="something"> something</label>
+        <label class="opt-label"><input type="radio" name="q6" value="nothing"> nothing</label>
+        <label class="opt-label"><input type="radio" name="q6" value="everything"> everything</label>
+      </div>
+      <div class="feedback" id="fb-q6"></div>
+    </div>
+
+    <div class="q-item" id="box-q7">
+      <div class="q-text">7. ______ is in the living room watching the football match.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q7" value="Everyone"> Everyone</label>
+        <label class="opt-label"><input type="radio" name="q7" value="Anyone"> Anyone</label>
+        <label class="opt-label"><input type="radio" name="q7" value="No one"> No one</label>
+      </div>
+      <div class="feedback" id="fb-q7"></div>
+    </div>
+
+    <div class="q-item" id="box-q8">
+      <div class="q-text">8. Be ______, please! Baby Emma is sleeping.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q8" value="noisy"> noisy</label>
+        <label class="opt-label"><input type="radio" name="q8" value="quiet"> quiet</label>
+        <label class="opt-label"><input type="radio" name="q8" value="untidy"> untidy</label>
+      </div>
+      <div class="feedback" id="fb-q8"></div>
+    </div>
+
+    <div class="q-item" id="box-q9">
+      <div class="q-text">9. Look! Mum's necklace is ______. The beads are all over the floor!</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q9" value="full"> full</label>
+        <label class="opt-label"><input type="radio" name="q9" value="empty"> empty</label>
+        <label class="opt-label"><input type="radio" name="q9" value="broken"> broken</label>
+      </div>
+      <div class="feedback" id="fb-q9"></div>
+    </div>
+
+    <div class="q-item" id="box-q10">
+      <div class="q-text">10. I can't throw this paper in the bin because it's ______.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q10" value="empty"> empty</label>
+        <label class="opt-label"><input type="radio" name="q10" value="full"> full</label>
+        <label class="opt-label"><input type="radio" name="q10" value="tidy"> tidy</label>
+      </div>
+      <div class="feedback" id="fb-q10"></div>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 3: Reading Comprehension (Đọc hiểu)</span>
+      <span class="pts">3,0 điểm (6 × 0,5đ)</span>
+    </div>
+    <div class="reading-box">
+      <p><strong>Holly and Harry's Family</strong></p>
+      <p>Harry and Holly are twins, so everyone says they look like each other! But they are different. Harry is very noisy because he plays his drums very loudly. He has lots of friends at school, so he is really popular. Right now, Harry is bored because he has nothing to do.</p>
+      <p>Holly is very kind and friendly. She plays games with her little sister Emma, who is only three years old. However, Holly is very untidy and leaves her clothes everywhere in her bedroom. Today Emma is unhappy and she is crying because her glass of milk is empty.</p>
+      <p>William is their older brother. His teacher says he is very clever because he does well in tests. He loves playing chess with his friend. He says chess is a very difficult game, so he doesn't teach Holly and Harry.</p>
+    </div>
+    <p>Đọc đoạn văn trên và chọn <strong>Yes</strong> (Đúng) hoặc <strong>No</strong> (Sai):</p>
+
+    <div class="q-item" id="box-q11">
+      <div class="q-text">11. Holly and Harry are twins.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q11" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q11" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q11"></div>
+    </div>
+
+    <div class="q-item" id="box-q12">
+      <div class="q-text">12. Harry is very quiet when he plays his drums.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q12" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q12" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q12"></div>
+    </div>
+
+    <div class="q-item" id="box-q13">
+      <div class="q-text">13. Holly's bedroom is always very tidy.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q13" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q13" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q13"></div>
+    </div>
+
+    <div class="q-item" id="box-q14">
+      <div class="q-text">14. Emma is crying because her glass of milk is empty.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q14" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q14" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q14"></div>
+    </div>
+
+    <div class="q-item" id="box-q15">
+      <div class="q-text">15. William plays chess with his friend.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q15" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q15" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q15"></div>
+    </div>
+
+    <div class="q-item" id="box-q16">
+      <div class="q-text">16. William thinks chess is a very easy game.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q16" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q16" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q16"></div>
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 4: Short Dialogues (Hội thoại tình huống ngắn)</span>
+      <span class="pts">2,0 điểm (4 × 0,5đ)</span>
+    </div>
+    <p>Bấm chọn câu đáp lại tự nhiên và phù hợp nhất:</p>
+
+    <div class="q-item" id="box-q17">
+      <div class="q-text">17. Holly: "Where's my diary? Someone's got it!" — Mum: "______"</div>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="q17" value="A"> No one's got it. I think it's in your bedroom somewhere.</label>
+        <label class="opt-label"><input type="radio" name="q17" value="B"> Yes, it is very noisy today.</label>
+        <label class="opt-label"><input type="radio" name="q17" value="C"> Thank you, it's in the fridge.</label>
+      </div>
+      <div class="feedback" id="fb-q17"></div>
+    </div>
+
+    <div class="q-item" id="box-q18">
+      <div class="q-text">18. Mum: "Can anyone see my keys?" — Holly: "______"</div>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="q18" value="A"> I have a new violin.</label>
+        <label class="opt-label"><input type="radio" name="q18" value="B"> They're on the shelf next to the mirror.</label>
+        <label class="opt-label"><input type="radio" name="q18" value="C"> She is my twin sister.</label>
+      </div>
+      <div class="feedback" id="fb-q18"></div>
+    </div>
+
+    <div class="q-item" id="box-q19">
+      <div class="q-text">19. Dad: "This is an important programme. Be quiet, please!" — Harry: "______"</div>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="q19" value="A"> Oh, sorry Dad!</label>
+        <label class="opt-label"><input type="radio" name="q19" value="B"> It's a broken lamp.</label>
+        <label class="opt-label"><input type="radio" name="q19" value="C"> Let's buy some shampoo.</label>
+      </div>
+      <div class="feedback" id="fb-q19"></div>
+    </div>
+
+    <div class="q-item" id="box-q20">
+      <div class="q-text">20. Friend: "What do you think of Holly's room?" — Harry: "______"</div>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="q20" value="A"> Yes, she is going to school.</label>
+        <label class="opt-label"><input type="radio" name="q20" value="B"> I'm playing the drums.</label>
+        <label class="opt-label"><input type="radio" name="q20" value="C"> It's very untidy! There are clothes everywhere.</label>
+      </div>
+      <div class="feedback" id="fb-q20"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-submit" onclick="submitQuiz()">Nộp bài & Chấm điểm</button>
+    <button type="button" class="btn-reset" onclick="resetQuiz()">Làm lại</button>
+  </div>
+
+  <div id="resultBox">
+    <div id="studentDisplay" style="font-weight:600;color:#555;"></div>
+    <div class="score-big" id="scoreText">0/10</div>
+    <div class="comment" id="commentText"></div>
+    <div class="review-list" id="reviewText"></div>
+  </div>
+</div>
+
+<script>
+const answers = {
+  q1: { type: "select", ans: "bin", exp: "bin = thùng rác (nơi bỏ giấy bẩn và đồ cũ)." },
+  q2: { type: "select", ans: "mirror", exp: "mirror = gương (soi khi chải tóc)." },
+  q3: { type: "select", ans: "shampoo", exp: "shampoo = dầu gội đầu." },
+  q4: { type: "select", ans: "fridge", exp: "fridge = tủ lạnh (giữ đồ ăn và sữa tươi mát)." },
+  q5: { type: "radio", ans: "anywhere", exp: "Câu phủ định (can't) dùng anywhere." },
+  q6: { type: "radio", ans: "nothing", exp: "Không có gì để làm -> nothing." },
+  q7: { type: "radio", ans: "Everyone", exp: "Mọi người đang ở phòng khách -> Everyone." },
+  q8: { type: "radio", ans: "quiet", exp: "Em bé đang ngủ nên cần yên lặng (quiet)." },
+  q9: { type: "radio", ans: "broken", exp: "Hạt vòng rơi đầy sàn nghĩa là vòng bị đứt/hỏng (broken)." },
+  q10: { type: "radio", ans: "full", exp: "Không bỏ thêm giấy được vì thùng rác đã đầy (full)." },
+  q11: { type: "radio", ans: "Yes", exp: "Đoạn 1: Harry and Holly are twins." },
+  q12: { type: "radio", ans: "No", exp: "Đoạn 1: Harry is very noisy because he plays his drums very loudly." },
+  q13: { type: "radio", ans: "No", exp: "Đoạn 2: Holly is very untidy and leaves her clothes everywhere." },
+  q14: { type: "radio", ans: "Yes", exp: "Đoạn 2: she is crying because her glass of milk is empty." },
+  q15: { type: "radio", ans: "Yes", exp: "Đoạn 3: He loves playing chess with his friend." },
+  q16: { type: "radio", ans: "No", exp: "Đoạn 3: He says chess is a very difficult game." },
+  q17: { type: "radio", ans: "A", exp: "Câu đáp tự nhiên của mẹ khi Holly tìm nhật ký." },
+  q18: { type: "radio", ans: "B", exp: "Chỉ vị trí chùm chìa khóa trên kệ cạnh gương." },
+  q19: { type: "radio", ans: "A", exp: "Xin lỗi bố khi bố nhắc giữ trật tự." },
+  q20: { type: "radio", ans: "C", exp: "Nhận xét đúng về phòng bừa bộn của Holly." }
+};
+
+function getVal(id, type) {
+  if (type === "select") return document.getElementById(id).value.trim();
+  const checked = document.querySelector('input[name="' + id + '"]:checked');
+  return checked ? checked.value : "";
+}
+
+function submitQuiz() {
+  const keys = Object.keys(answers);
+  let unanswered = 0;
+  for (const k of keys) {
+    if (!getVal(k, answers[k].type)) unanswered++;
+  }
+  if (unanswered > 0) {
+    const ok = confirm("Em vẫn còn " + unanswered + " câu chưa trả lời. Em có muốn nộp bài không?");
+    if (!ok) return;
+  }
+
+  let score = 0;
+  let wrongList = [];
+  for (const k of keys) {
+    const item = answers[k];
+    const userVal = getVal(k, item.type);
+    const box = document.getElementById("box-" + k);
+    const fb = document.getElementById("fb-" + k);
+    box.classList.remove("correct", "wrong");
+    if (userVal.toLowerCase() === item.ans.toLowerCase()) {
+      score += 0.5;
+      box.classList.add("correct");
+      fb.textContent = "Đúng rồi! " + item.exp;
+    } else {
+      box.classList.add("wrong");
+      fb.textContent = "Chưa đúng. Đáp án đúng: " + item.ans + " — " + item.exp;
+      wrongList.push(k.replace("q", "Câu "));
+    }
+  }
+
+  const scoreStr = score.toFixed(1).replace(".0", "").replace(".", ",");
+  let comment = "";
+  if (score >= 9) comment = "Xuất sắc! Em đã hiểu bài rất tốt.";
+  else if (score >= 7) comment = "Rất tốt! Em đã nắm được phần lớn nội dung.";
+  else if (score >= 5) comment = "Em đã hiểu những ý chính. Hãy xem lại một vài phần nhé.";
+  else comment = "Em hãy đọc lại bài và thử thêm một lần nữa nhé.";
+
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  document.getElementById("studentDisplay").textContent =
+    (name ? "Học sinh: " + name : "Bài làm") + (cls ? " • Lớp: " + cls : "");
+  document.getElementById("scoreText").textContent = "Điểm: " + scoreStr + "/10";
+  document.getElementById("commentText").textContent = comment;
+  document.getElementById("reviewText").textContent = wrongList.length
+    ? "Các câu cần xem lại: " + wrongList.join(", ")
+    : "Tuyệt vời! Em không sai câu nào cả!";
+  const res = document.getElementById("resultBox");
+  res.style.display = "block";
+  res.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  for (const k of Object.keys(answers)) {
+    const item = answers[k];
+    if (item.type === "select") document.getElementById(k).value = "";
+    else {
+      document.querySelectorAll('input[name="' + k + '"]').forEach(el => el.checked = false);
+    }
+    const box = document.getElementById("box-" + k);
+    box.classList.remove("correct", "wrong");
+    document.getElementById("fb-" + k).textContent = "";
+  }
+  document.getElementById("resultBox").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
