@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starters Practice – Unit 1: I Love Animals (Đề 1)</title>
+<style>
+  :root {
+    --red: #c62828;
+    --red-dark: #8e0000;
+    --red-light: #ffebee;
+    --red-soft: #ffcdd2;
+    --bg: #fff8f8;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --muted: #666666;
+    --ok: #2e7d32;
+    --ok-bg: #e8f5e9;
+    --err: #c62828;
+    --err-bg: #ffebee;
+    --border: #f0d0d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 16px; }
+  header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    padding: 22px 24px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(198,40,40,0.2);
+    margin-bottom: 18px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+  header p { margin: 0; opacity: 0.95; font-size: 0.98rem; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+  }
+  .student-info { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+  .student-info label {
+    display: block; font-weight: 600; font-size: 0.9rem;
+    margin-bottom: 4px; color: var(--red-dark);
+  }
+  .student-info input {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 1rem;
+  }
+  .student-info input:focus { outline: none; border-color: var(--red); }
+  .section-title {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--red-soft);
+    padding-bottom: 8px; margin: 0 0 14px; color: var(--red);
+    font-size: 1.18rem; font-weight: 700;
+  }
+  .pts {
+    background: var(--red-light); color: var(--red-dark);
+    padding: 3px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+  }
+  .q-item {
+    padding: 12px 14px; border: 1.5px solid #f3e0e0;
+    border-radius: 12px; margin-bottom: 12px; background: #fff;
+  }
+  .q-item.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .q-item.wrong { border-color: var(--err); background: var(--err-bg); }
+  .q-text { font-weight: 600; margin-bottom: 8px; }
+  .emoji-box { font-size: 2rem; margin-right: 8px; vertical-align: middle; }
+  select {
+    padding: 9px 12px; font-size: 1rem; border: 1.5px solid var(--border);
+    border-radius: 10px; background: #fff; color: var(--text); min-width: 160px; cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--red); }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .options.inline { flex-direction: row; flex-wrap: wrap; }
+  .opt-label {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px; border: 1.5px solid var(--border);
+    border-radius: 10px; cursor: pointer; background: #fff; font-size: 0.98rem;
+  }
+  .opt-label:hover { border-color: var(--red); background: var(--red-light); }
+  .opt-label input { accent-color: var(--red); transform: scale(1.2); cursor: pointer; }
+  .feedback { margin-top: 8px; font-size: 0.92rem; font-weight: 600; display: none; }
+  .q-item.correct .feedback { display: block; color: var(--ok); }
+  .q-item.wrong .feedback { display: block; color: var(--err); }
+  .info-box {
+    background: #fff5f5; border-left: 5px solid var(--red);
+    padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.98rem;
+  }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 22px 0; }
+  button {
+    border: none; border-radius: 12px; padding: 14px 28px;
+    font-size: 1.05rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-submit { background: var(--red); color: #fff; box-shadow: 0 5px 14px rgba(198,40,40,0.3); }
+  .btn-reset { background: #fff; color: var(--red); border: 2px solid var(--red); }
+  #resultBox {
+    display: none; background: #fff; border: 3px solid var(--red);
+    border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 20px;
+  }
+  .score-big { font-size: 2.4rem; font-weight: 800; color: var(--red); margin: 4px 0; }
+  .comment { font-size: 1.15rem; font-weight: 600; margin: 8px 0 0; }
+  .review-list { margin-top: 12px; text-align: left; font-size: 0.95rem; color: var(--muted); }
+  @media (max-width: 600px) {
+    .student-info { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">Pre A1 Starters Practice • Đề 1</div>
+    <h1>Unit 1: I Love Animals! (Em yêu động vật)</h1>
+    <p>Hoàn thành các câu hỏi bấm chọn bên dưới và bấm <strong>Nộp bài</strong> để xem điểm ngay nhé! (Tổng điểm: 10 điểm)</p>
+  </header>
+
+  <div class="card">
+    <div class="student-info">
+      <div>
+        <label for="studentName">Họ và tên học sinh:</label>
+        <input type="text" id="studentName" placeholder="Nhập họ tên của em...">
+      </div>
+      <div>
+        <label for="studentClass">Lớp:</label>
+        <input type="text" id="studentClass" placeholder="Ví dụ: 3A">
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 1: Tick (✓) or Cross (✗) (Starters R&W Part 1)</span>
+      <span class="pts">3,0 điểm (6 × 0,5đ)</span>
+    </div>
+    <p>Nhìn hình và đọc câu. Bấm chọn <strong>✓ (Đúng)</strong> hoặc <strong>✗ (Sai)</strong>:</p>
+
+    <div class="q-item" id="box-q1">
+      <div class="q-text"><span class="emoji-box">🐔</span> 1. This is a chicken.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q1" value="tick"> ✓ Đúng</label>
+        <label class="opt-label"><input type="radio" name="q1" value="cross"> ✗ Sai</label>
+      </div>
+      <div class="feedback" id="fb-q1"></div>
+    </div>
+
+    <div class="q-item" id="box-q2">
+      <div class="q-text"><span class="emoji-box">🐴🐴</span> 2. These are donkeys.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q2" value="tick"> ✓ Đúng</label>
+        <label class="opt-label"><input type="radio" name="q2" value="cross"> ✗ Sai</label>
+      </div>
+      <div class="feedback" id="fb-q2"></div>
+    </div>
+
+    <div class="q-item" id="box-q3">
+      <div class="q-text"><span class="emoji-box">🐸</span> 3. This is a horse.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q3" value="tick"> ✓ Đúng</label>
+        <label class="opt-label"><input type="radio" name="q3" value="cross"> ✗ Sai</label>
+      </div>
+      <div class="feedback" id="fb-q3"></div>
+    </div>
+
+    <div class="q-item" id="box-q4">
+      <div class="q-text"><span class="emoji-box">🐸🐸</span> 4. These are frogs.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q4" value="tick"> ✓ Đúng</label>
+        <label class="opt-label"><input type="radio" name="q4" value="cross"> ✗ Sai</label>
+      </div>
+      <div class="feedback" id="fb-q4"></div>
+    </div>
+
+    <div class="q-item" id="box-q5">
+      <div class="q-text"><span class="emoji-box">🐑</span> 5. This is a sheep.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q5" value="tick"> ✓ Đúng</label>
+        <label class="opt-label"><input type="radio" name="q5" value="cross"> ✗ Sai</label>
+      </div>
+      <div class="feedback" id="fb-q5"></div>
+    </div>
+
+    <div class="q-item" id="box-q6">
+      <div class="q-text"><span class="emoji-box">🐶</span> 6. This is a cat.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q6" value="tick"> ✓ Đúng</label>
+        <label class="opt-label"><input type="radio" name="q6" value="cross"> ✗ Sai</label>
+      </div>
+      <div class="feedback" id="fb-q6"></div>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 2: Yes or No (Màu sắc các con vật ở trang trại)</span>
+      <span class="pts">3,0 điểm (6 × 0,5đ)</span>
+    </div>
+    <div class="info-box">
+      <strong>Mô tả bức tranh trang trại:</strong><br>
+      The duck is <strong>brown</strong>. • The fish is <strong>purple</strong>. • The mouse is <strong>grey</strong>. • The goat is <strong>brown and white</strong>. • The bird is <strong>blue</strong>. • The cow is <strong>black and white</strong>.
+    </div>
+    <p>Đọc mô tả trên và chọn <strong>Yes</strong> hoặc <strong>No</strong>:</p>
+
+    <div class="q-item" id="box-q7">
+      <div class="q-text">7. The duck is yellow.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q7" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q7" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q7"></div>
+    </div>
+
+    <div class="q-item" id="box-q8">
+      <div class="q-text">8. The fish is purple.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q8" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q8" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q8"></div>
+    </div>
+
+    <div class="q-item" id="box-q9">
+      <div class="q-text">9. The mouse is grey.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q9" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q9" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q9"></div>
+    </div>
+
+    <div class="q-item" id="box-q10">
+      <div class="q-text">10. The goat is orange.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q10" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q10" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q10"></div>
+    </div>
+
+    <div class="q-item" id="box-q11">
+      <div class="q-text">11. The bird is red and green.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q11" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q11" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q11"></div>
+    </div>
+
+    <div class="q-item" id="box-q12">
+      <div class="q-text">12. The cow is black and white.</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q12" value="Yes"> Yes</label>
+        <label class="opt-label"><input type="radio" name="q12" value="No"> No</label>
+      </div>
+      <div class="feedback" id="fb-q12"></div>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 3: Singular & Plural Animals (Số ít & Số nhiều)</span>
+      <span class="pts">2,0 điểm (4 × 0,5đ)</span>
+    </div>
+    <p>Chọn từ đúng theo số lượng con vật:</p>
+
+    <div class="q-item" id="box-q13">
+      <div class="q-text"><span class="emoji-box">🐭🐭🐭</span> 13. three ______</div>
+      <select id="q13">
+        <option value="">-- Chọn từ --</option>
+        <option value="mouse">mouse</option>
+        <option value="mice">mice</option>
+      </select>
+      <div class="feedback" id="fb-q13"></div>
+    </div>
+
+    <div class="q-item" id="box-q14">
+      <div class="q-text"><span class="emoji-box">🐑</span> 14. one ______</div>
+      <select id="q14">
+        <option value="">-- Chọn từ --</option>
+        <option value="sheep">sheep</option>
+        <option value="sheeps">sheeps</option>
+      </select>
+      <div class="feedback" id="fb-q14"></div>
+    </div>
+
+    <div class="q-item" id="box-q15">
+      <div class="q-text"><span class="emoji-box">🐟🐟🐟🐟</span> 15. four ______</div>
+      <select id="q15">
+        <option value="">-- Chọn từ --</option>
+        <option value="fish">fish</option>
+        <option value="fishes">fishs</option>
+      </select>
+      <div class="feedback" id="fb-q15"></div>
+    </div>
+
+    <div class="q-item" id="box-q16">
+      <div class="q-text"><span class="emoji-box">🐴🐴</span> 16. two ______</div>
+      <select id="q16">
+        <option value="">-- Chọn từ --</option>
+        <option value="donkey">donkey</option>
+        <option value="donkeys">donkeys</option>
+      </select>
+      <div class="feedback" id="fb-q16"></div>
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="card">
+    <div class="section-title">
+      <span>Part 4: Where are they? (Hỏi – Đáp vị trí)</span>
+      <span class="pts">2,0 điểm (4 × 0,5đ)</span>
+    </div>
+
+    <div class="q-item" id="box-q17">
+      <div class="q-text">17. "What colour's the horse?" — "______"</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q17" value="A"> It's brown.</label>
+        <label class="opt-label"><input type="radio" name="q17" value="B"> It's in the water.</label>
+      </div>
+      <div class="feedback" id="fb-q17"></div>
+    </div>
+
+    <div class="q-item" id="box-q18">
+      <div class="q-text">18. "Where's Lucy?" — "Look! She's ______ a horse."</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q18" value="on"> on</label>
+        <label class="opt-label"><input type="radio" name="q18" value="in"> in</label>
+        <label class="opt-label"><input type="radio" name="q18" value="under"> under</label>
+      </div>
+      <div class="feedback" id="fb-q18"></div>
+    </div>
+
+    <div class="q-item" id="box-q19">
+      <div class="q-text">19. "Where's Sam?" — "He's ______ the water, next to a frog!"</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q19" value="on"> on</label>
+        <label class="opt-label"><input type="radio" name="q19" value="in"> in</label>
+      </div>
+      <div class="feedback" id="fb-q19"></div>
+    </div>
+
+    <div class="q-item" id="box-q20">
+      <div class="q-text">20. "Where's the frog?" — "______"</div>
+      <div class="options inline">
+        <label class="opt-label"><input type="radio" name="q20" value="A"> Here's the frog!</label>
+        <label class="opt-label"><input type="radio" name="q20" value="B"> It's a yellow duck.</label>
+      </div>
+      <div class="feedback" id="fb-q20"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-submit" onclick="submitQuiz()">Nộp bài & Chấm điểm</button>
+    <button type="button" class="btn-reset" onclick="resetQuiz()">Làm lại</button>
+  </div>
+
+  <div id="resultBox">
+    <div id="studentDisplay" style="font-weight:600;color:#555;"></div>
+    <div class="score-big" id="scoreText">0/10</div>
+    <div class="comment" id="commentText"></div>
+    <div class="review-list" id="reviewText"></div>
+  </div>
+</div>
+
+<script>
+const answers = {
+  q1: { type: "radio", ans: "tick", exp: "Đúng rồi! Đây là con gà (chicken)." },
+  q2: { type: "radio", ans: "tick", exp: "Đúng rồi! Đây là những con lừa/ngựa (donkeys)." },
+  q3: { type: "radio", ans: "cross", exp: "Sai rồi! Đây là con ếch (frog), không phải ngựa (horse)." },
+  q4: { type: "radio", ans: "tick", exp: "Đúng rồi! Đây là những con ếch (frogs)." },
+  q5: { type: "radio", ans: "tick", exp: "Đúng rồi! Đây là con cừu (sheep)." },
+  q6: { type: "radio", ans: "cross", exp: "Sai rồi! Đây là con chó (dog), không phải mèo (cat)." },
+  q7: { type: "radio", ans: "No", exp: "The duck is brown." },
+  q8: { type: "radio", ans: "Yes", exp: "The fish is purple." },
+  q9: { type: "radio", ans: "Yes", exp: "The mouse is grey." },
+  q10: { type: "radio", ans: "No", exp: "The goat is brown and white." },
+  q11: { type: "radio", ans: "No", exp: "The bird is blue." },
+  q12: { type: "radio", ans: "Yes", exp: "The cow is black and white." },
+  q13: { type: "select", ans: "mice", exp: "Số nhiều của mouse là mice." },
+  q14: { type: "select", ans: "sheep", exp: "Số ít và số nhiều đều là sheep." },
+  q15: { type: "select", ans: "fish", exp: "Số ít và số nhiều của cá là fish." },
+  q16: { type: "select", ans: "donkeys", exp: "Số nhiều thêm s -> donkeys." },
+  q17: { type: "radio", ans: "A", exp: "Hỏi màu sắc -> It's brown." },
+  q18: { type: "radio", ans: "on", exp: "Ngồi trên lưng ngựa -> on a horse." },
+  q19: { type: "radio", ans: "in", exp: "Ở dưới nước -> in the water." },
+  q20: { type: "radio", ans: "A", exp: "Hỏi vị trí -> Here's the frog!" }
+};
+
+function getVal(id, type) {
+  if (type === "select") return document.getElementById(id).value.trim();
+  const checked = document.querySelector('input[name="' + id + '"]:checked');
+  return checked ? checked.value : "";
+}
+
+function submitQuiz() {
+  const keys = Object.keys(answers);
+  let unanswered = 0;
+  for (const k of keys) { if (!getVal(k, answers[k].type)) unanswered++; }
+  if (unanswered > 0 && !confirm("Em vẫn còn " + unanswered + " câu chưa trả lời. Em có muốn nộp bài không?")) return;
+
+  let score = 0; let wrongList = [];
+  for (const k of keys) {
+    const item = answers[k];
+    const userVal = getVal(k, item.type);
+    const box = document.getElementById("box-" + k);
+    const fb = document.getElementById("fb-" + k);
+    box.classList.remove("correct", "wrong");
+    if (userVal.toLowerCase() === item.ans.toLowerCase()) {
+      score += 0.5; box.classList.add("correct"); fb.textContent = "Đúng rồi! " + item.exp;
+    } else {
+      box.classList.add("wrong"); fb.textContent = "Chưa đúng. " + item.exp;
+      wrongList.push(k.replace("q", "Câu "));
+    }
+  }
+  const scoreStr = score.toFixed(1).replace(".0", "").replace(".", ",");
+  let comment = score >= 9 ? "Xuất sắc! Em đã hiểu bài rất tốt."
+    : score >= 7 ? "Rất tốt! Em đã nắm được phần lớn nội dung."
+    : score >= 5 ? "Em đã hiểu những ý chính. Hãy xem lại một vài phần nhé."
+    : "Em hãy đọc lại bài và thử thêm một lần nữa nhé.";
+
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  document.getElementById("studentDisplay").textContent = (name ? "Học sinh: " + name : "Bài làm") + (cls ? " • Lớp: " + cls : "");
+  document.getElementById("scoreText").textContent = "Điểm: " + scoreStr + "/10";
+  document.getElementById("commentText").textContent = comment;
+  document.getElementById("reviewText").textContent = wrongList.length ? "Các câu cần xem lại: " + wrongList.join(", ") : "Tuyệt vời! Em không sai câu nào cả!";
+  const res = document.getElementById("resultBox"); res.style.display = "block"; res.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  for (const k of Object.keys(answers)) {
+    if (answers[k].type === "select") document.getElementById(k).value = "";
+    else document.querySelectorAll('input[name="' + k + '"]').forEach(el => el.checked = false);
+    document.getElementById("box-" + k).classList.remove("correct", "wrong");
+    document.getElementById("fb-" + k).textContent = "";
+  }
+  document.getElementById("resultBox").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
