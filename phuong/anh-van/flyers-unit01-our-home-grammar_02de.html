@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2 Flyers – Unit 1: Our home | 2 Đề Luyện Tập</title>
+  <!-- Sử dụng font hệ thống để chạy hoàn toàn offline, sắc nét và thân thiện với học sinh tiểu học -->
+  <style>
+    :root {
+      --red-primary: #d32f2f;
+      --red-dark: #b71c1c;
+      --red-soft: #ffebee;
+      --red-border: #ef9a9a;
+      --white: #ffffff;
+      --bg: #f8f9fa;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --green-border: #86efac;
+      --shadow: 0 4px 14px rgba(183, 28, 28, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #fff5f5 0%, var(--bg) 220px);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%);
+      color: var(--white);
+      padding: 20px 16px;
+      box-shadow: 0 4px 16px rgba(183, 28, 28, 0.25);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.96rem;
+      opacity: 0.95;
+    }
+
+    /* Test Switcher */
+    .test-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--red-dark);
+      border-color: var(--white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .tab-score-badge {
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--white);
+    }
+
+    .tab-btn.active .tab-score-badge {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 22px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* Student Info & Progress Card */
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red-primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--red-dark);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.12);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red-primary), #ef5350);
+      transition: width 0.25s ease;
+    }
+
+    /* Result Banner */
+    .result-banner {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--red-primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .result-banner.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-score {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--red-dark);
+      margin: 4px 0;
+    }
+
+    .result-comment {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 6px 0 8px;
+    }
+
+    .result-meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--red-soft);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--red-dark);
+    }
+
+    .section-pts {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Word Bank Box */
+    .word-bank {
+      background: #fff8f8;
+      border: 1.5px dashed var(--red-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .word-bank-label {
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-right: 4px;
+      font-size: 0.92rem;
+    }
+
+    .bank-chip {
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Question Item */
+    .question-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .question-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-item.correct {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+
+    .question-item.wrong {
+      border-color: var(--red-primary);
+      background: #fef2f2;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 1.03rem;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      background: var(--red-primary);
+      color: var(--white);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .question-item.correct .q-num {
+      background: var(--green);
+    }
+
+    /* Dropdown */
+    select.inline-select,
+    select.vocab-select {
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.vocab-select {
+      min-width: 200px;
+      max-width: 100%;
+    }
+
+    select.inline-select {
+      padding: 4px 8px;
+      margin: 0 4px;
+      border-color: var(--red-border);
+      background: #fff8f8;
+      color: var(--red-dark);
+    }
+
+    select:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.14);
+    }
+
+    /* Radio options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--white);
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--red-primary);
+      background: #fff8f8;
+    }
+
+    .option-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-label.selected {
+      border-color: var(--red-primary);
+      background: var(--red-soft);
+      font-weight: 700;
+    }
+
+    /* Reading Passage */
+    .reading-box {
+      background: #fffafa;
+      border: 1.5px solid var(--red-border);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 1.06rem;
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    /* Word Order Activity */
+    .word-order-zone {
+      min-height: 54px;
+      border: 2px dashed var(--red-border);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fffafa;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .word-order-placeholder {
+      color: #9ca3af;
+      font-size: 0.94rem;
+      font-style: italic;
+    }
+
+    .word-bank-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .word-tile {
+      border: 1.5px solid var(--red-primary);
+      background: var(--white);
+      color: var(--red-dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      transition: all 0.15s ease;
+    }
+
+    .word-tile:hover:not(:disabled) {
+      background: var(--red-soft);
+      transform: translateY(-1px);
+    }
+
+    .word-tile.placed {
+      background: var(--red-primary);
+      color: var(--white);
+    }
+
+    .word-tile:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #e5e7eb;
+    }
+
+    /* Dialogue box */
+    .dialogue-prompt {
+      background: #f9fafb;
+      border-left: 4px solid var(--red-primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    /* Feedback */
+    .feedback-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-soft);
+      color: #14532d;
+      border: 1px solid var(--green-border);
+    }
+
+    .feedback-box.err {
+      background: var(--red-soft);
+      color: #7f1d1d;
+      border: 1px solid var(--red-border);
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+      color: var(--white);
+      border: none;
+      padding: 14px 34px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(183, 28, 28, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(183, 28, 28, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--red-dark);
+      border: 2px solid var(--red-primary);
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--red-soft);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      border-top: 5px solid var(--red-primary);
+    }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--red-dark);
+    }
+
+    .modal-desc {
+      margin: 0 0 20px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .test-panel {
+      display: none;
+    }
+
+    .test-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">Cambridge A2 Flyers – Unit 1: Our home</h1>
+        <p class="brand-subtitle">Luyện tập Từ vựng &amp; Ngữ pháp (every- / some- / no- / any-, before / after) • 2 đề × 10 điểm</p>
+      </div>
+      <div class="test-tabs" role="tablist">
+        <button class="tab-btn active" id="tab-test1" onclick="switchTest('test1')" role="tab" aria-selected="true">
+          <span>Đề 1: At Holly &amp; Harry's Home</span>
+          <span class="tab-score-badge" id="badge-test1">Chưa nộp</span>
+        </button>
+        <button class="tab-btn" id="tab-test2" onclick="switchTest('test2')" role="tab" aria-selected="false">
+          <span>Đề 2: A Busy Weekend</span>
+          <span class="tab-score-badge" id="badge-test2">Chưa nộp</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel Đề 1 -->
+    <section id="panel-test1" class="test-panel active"></section>
+    <!-- Panel Đề 2 -->
+    <section id="panel-test2" class="test-panel"></section>
+  </main>
+
+  <!-- Custom Confirm Modal (Không dùng alert/confirm) -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title">Xác nhận nộp bài</h3>
+      <p class="modal-desc" id="confirmModalText">Em vẫn còn câu chưa trả lời. Em có muốn nộp bài không?</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeConfirmModal()">Quay lại làm tiếp</button>
+        <button class="btn-primary" style="padding: 12px 24px;" onclick="forceSubmitCurrentTest()">Vẫn nộp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dữ liệu 2 đề thi chuẩn A2 Flyers (20 câu x 0,5 điểm = 10 điểm mỗi đề)
+    const TESTS_DATA = {
+      test1: {
+        id: "test1",
+        title: "Đề 1: At Holly and Harry's Home",
+        wordBank: ["a bracelet", "a shelf", "an oven", "shampoo", "a bin", "empty"],
+        part1: [
+          {
+            num: 1,
+            prompt: "You find this in a bottle in the bathroom and use it when you wash your hair.",
+            answer: "shampoo",
+            explain: "<b>shampoo</b> (dầu gội) là chất lỏng đựng trong chai ở phòng tắm để gội đầu."
+          },
+          {
+            num: 2,
+            prompt: "This is part of a cooker. You put the food you want to cook inside it.",
+            answer: "an oven",
+            explain: "<b>an oven</b> (lò nướng) là một bộ phận của bếp nấu (cooker) để nướng thức ăn bên trong."
+          },
+          {
+            num: 3,
+            prompt: "You put things on this to keep your bedroom tidy.",
+            answer: "a shelf",
+            explain: "<b>a shelf</b> (cái kệ) dùng để đặt đồ đạc lên giúp phòng ngủ gọn gàng."
+          },
+          {
+            num: 4,
+            prompt: "This is like a necklace, but it is smaller and you wear it on your wrist.",
+            answer: "a bracelet",
+            explain: "<b>a bracelet</b> (vòng tay) giống vòng cổ nhưng nhỏ hơn và đeo ở cổ tay."
+          }
+        ],
+        part2Mcq: [
+          {
+            num: 5,
+            prompt: "Where is Harry? ______ has got my diary, and I don't know who it is!",
+            options: ["Someone", "Anyone", "No one", "Everyone"],
+            answer: "Someone",
+            explain: "Câu khẳng định nói về một người nào đó chưa xác định (and I don't know who it is) -> dùng <b>Someone</b>."
+          },
+          {
+            num: 6,
+            prompt: "I looked for my keys in the kitchen, in the hall, and in the bedroom, but I can't find them ______.",
+            options: ["somewhere", "anywhere", "everywhere", "nowhere"],
+            answer: "anywhere",
+            explain: "Câu phủ định có <b>can't</b> -> dùng <b>anywhere</b> (bất cứ đâu)."
+          },
+          {
+            num: 7,
+            prompt: "Look at Holly's bedroom! There are clothes ______ on the bed and on the floor!",
+            options: ["everywhere", "somewhere", "anywhere", "nowhere"],
+            answer: "everywhere",
+            explain: "Quần áo vứt khắp nơi (trên giường và trên sàn) -> dùng <b>everywhere</b>."
+          },
+          {
+            num: 8,
+            prompt: "Mum wants to buy ______ for dinner, so she is going to the supermarket.",
+            options: ["anything", "something", "nothing", "everything"],
+            answer: "something",
+            explain: "Câu khẳng định chỉ một thứ gì đó cần mua cho bữa tối -> dùng <b>something</b>."
+          },
+          {
+            num: 9,
+            prompt: "Can ______ see my glasses? I need them to read this book.",
+            options: ["someone", "no one", "anyone", "everyone"],
+            answer: "anyone",
+            explain: "Trong câu hỏi (Can ...?) -> dùng <b>anyone</b> (có ai đó không?)."
+          },
+          {
+            num: 10,
+            prompt: "Harry is very bored at the moment because he has got ______ to do.",
+            options: ["anything", "nothing", "something", "everything"],
+            answer: "nothing",
+            explain: "Động từ ở dạng khẳng định (<b>has got</b>) và mang nghĩa Harry chán vì không có gì để làm -> dùng <b>nothing</b>."
+          }
+        ],
+        part2Order: [
+          {
+            num: 11,
+            tokens: ["My", "brother", "puts", "everything", "away", "before", "dinner."],
+            shuffled: ["before", "puts", "dinner.", "My", "away", "everything", "brother"],
+            answer: "My brother puts everything away before dinner.",
+            explain: "Cấu trúc: <b>My brother puts everything away before dinner.</b> (Anh trai tôi cất mọi thứ gọn gàng trước bữa tối.)"
+          },
+          {
+            num: 12,
+            tokens: ["No one", "wants", "to", "go", "into", "his", "noisy", "room."],
+            shuffled: ["noisy", "wants", "room.", "No one", "his", "into", "to", "go"],
+            answer: "No one wants to go into his noisy room.",
+            explain: "Cấu trúc: <b>No one wants to go into his noisy room.</b> (Không ai muốn vào căn phòng ồn ào của anh ấy.)"
+          }
+        ],
+        part3Html: `
+          Yesterday was a crazy day at our home. In the morning, Mum couldn't find her keys! We looked for them
+          <strong>(13)</strong> <select class="inline-select" id="test1-q13" onchange="onAnswerChange('test1', 13, this.value)">
+            <option value="">-- chọn --</option>
+            <option value="everywhere">everywhere</option>
+            <option value="anywhere">anywhere</option>
+            <option value="nowhere">nowhere</option>
+          </select>, under the sofa and even inside the bin. Dad said, "I think they are in your bag
+          <strong>(14)</strong> <select class="inline-select" id="test1-q14" onchange="onAnswerChange('test1', 14, this.value)">
+            <option value="">-- chọn --</option>
+            <option value="somewhere">somewhere</option>
+            <option value="anywhere">anywhere</option>
+            <option value="everywhere">everywhere</option>
+          </select>!" After ten minutes, Harry found them on top of the fridge. Later, I went into the kitchen to drink some milk, but the fridge was
+          <strong>(15)</strong> <select class="inline-select" id="test1-q15" onchange="onAnswerChange('test1', 15, this.value)">
+            <option value="">-- chọn --</option>
+            <option value="empty">empty</option>
+            <option value="noisy">noisy</option>
+            <option value="broken">broken</option>
+          </select>. There wasn't
+          <strong>(16)</strong> <select class="inline-select" id="test1-q16" onchange="onAnswerChange('test1', 16, this.value)">
+            <option value="">-- chọn --</option>
+            <option value="anything">anything</option>
+            <option value="something">something</option>
+            <option value="nothing">nothing</option>
+          </select> to eat or drink! So Dad went to the shop right after lunch.
+        `,
+        part3Checks: [
+          { num: 13, answer: "everywhere", explain: "<b>everywhere</b>: Chúng tôi đã tìm chìa khóa khắp mọi nơi." },
+          { num: 14, answer: "somewhere", explain: "<b>somewhere</b>: Câu khẳng định chỉ nơi nào đó trong túi của mẹ." },
+          { num: 15, answer: "empty", explain: "<b>empty</b> (trống rỗng): Tủ lạnh không còn gì để ăn hay uống." },
+          { num: 16, answer: "anything", explain: "<b>anything</b>: Câu phủ định (<b>wasn't</b>) phải dùng <b>anything</b>." }
+        ],
+        part3Tf: {
+          num: 17,
+          prompt: "True or False: \"Dad found Mum's keys on top of the fridge.\"",
+          options: ["True", "False"],
+          answer: "False",
+          explain: "<b>False</b>. Trong đoạn văn ghi rõ: <i>\"Harry found them on top of the fridge.\"</i> (Harry tìm thấy, không phải Dad)."
+        },
+        part4: [
+          {
+            num: 18,
+            speaker: "Holly",
+            line: "\"I can't find my diary anywhere!\"",
+            options: [
+              "A. Yes, it's very noisy.",
+              "B. I think it's in your bedroom somewhere.",
+              "C. No, the bin is full."
+            ],
+            answer: "B. I think it's in your bedroom somewhere.",
+            explain: "Holly không tìm thấy cuốn nhật ký nên câu đáp tự nhiên nhất là đoán nó đang ở đâu đó trong phòng ngủ."
+          },
+          {
+            num: 19,
+            speaker: "Mum",
+            line: "\"Be quiet, please! Emma's sleeping.\"",
+            options: [
+              "A. Sorry, I'll turn the drums down.",
+              "B. Yes, she's very untidy.",
+              "C. I'm wearing my pyjamas."
+            ],
+            answer: "A. Sorry, I'll turn the drums down.",
+            explain: "Mẹ nhắc giữ yên lặng vì Emma đang ngủ -> đáp lại: <i>Xin lỗi, con sẽ đánh trống nhỏ lại.</i>"
+          },
+          {
+            num: 20,
+            speaker: "Harry",
+            line: "\"Can anyone help me tidy up?\"",
+            options: [
+              "A. Nothing is in the fridge.",
+              "B. I'm sorry, I'm doing my homework right now.",
+              "C. It's on the shelf above the bed."
+            ],
+            answer: "B. I'm sorry, I'm doing my homework right now.",
+            explain: "Harry hỏi có ai giúp dọn dẹp không -> đáp lại lịch sự: <i>Xin lỗi, mình đang làm bài tập về nhà.</i>"
+          }
+        ]
+      },
+
+      test2: {
+        id: "test2",
+        title: "Đề 2: A Busy Weekend",
+        wordBank: ["cushions", "trainers", "wifi", "a shower", "files", "pyjamas"],
+        part1: [
+          {
+            num: 1,
+            prompt: "You need this if you want to search for things on the internet.",
+            answer: "wifi",
+            explain: "<b>wifi</b> là kết nối không dây cần có để tìm kiếm thông tin trên internet."
+          },
+          {
+            num: 2,
+            prompt: "You have these soft things on sofas and armchairs to make them nice to sit on.",
+            answer: "cushions",
+            explain: "<b>cushions</b> (gối tựa) là những vật mềm đặt trên ghế sofa để ngồi êm hơn."
+          },
+          {
+            num: 3,
+            prompt: "You put these on your feet when you want to run or play sport.",
+            answer: "trainers",
+            explain: "<b>trainers</b> (giày thể thao) dùng để mang khi chạy bộ hoặc chơi thể thao."
+          },
+          {
+            num: 4,
+            prompt: "People usually wear these comfortable clothes when they go to bed at night.",
+            answer: "pyjamas",
+            explain: "<b>pyjamas</b> (đồ ngủ) là bộ quần áo thoải mái mặc khi đi ngủ."
+          }
+        ],
+        part2Mcq: [
+          {
+            num: 5,
+            prompt: "______ likes Holly because she is always very kind and friendly.",
+            options: ["Everyone", "Anyone", "Someone", "No one"],
+            answer: "Everyone",
+            explain: "Ai cũng thích Holly vì cô ấy tốt bụng và thân thiện -> dùng <b>Everyone</b>."
+          },
+          {
+            num: 6,
+            prompt: "Emma is crying because her glass of milk is empty and she can't see ______ in it.",
+            options: ["something", "anything", "nothing", "everything"],
+            answer: "anything",
+            explain: "Câu phủ định có <b>can't</b> -> dùng <b>anything</b>."
+          },
+          {
+            num: 7,
+            prompt: "______ broke Mum's favourite necklace, and now it's in pieces on the floor!",
+            options: ["Anyone", "No one", "Someone", "Everyone"],
+            answer: "Someone",
+            explain: "Câu khẳng định nói về một người nào đó đã làm vỡ vòng cổ -> dùng <b>Someone</b>."
+          },
+          {
+            num: 8,
+            prompt: "My twin sister knows ______ about me because we do all things together.",
+            options: ["everything", "anything", "nothing", "something"],
+            answer: "everything",
+            explain: "Biết mọi thứ về tôi vì chúng tôi làm mọi việc cùng nhau -> dùng <b>everything</b>."
+          },
+          {
+            num: 9,
+            prompt: "We can't go ______ this weekend because we have too much homework.",
+            options: ["somewhere", "anywhere", "everywhere", "nowhere"],
+            answer: "anywhere",
+            explain: "Câu phủ định có <b>can't</b> -> dùng <b>anywhere</b>."
+          },
+          {
+            num: 10,
+            prompt: "______ in our house wants to play chess with William because the game is too difficult!",
+            options: ["Someone", "Everyone", "Anyone", "No one"],
+            answer: "No one",
+            explain: "Động từ ở dạng khẳng định (<b>wants</b>) mang nghĩa không ai muốn chơi vì trò đó quá khó -> dùng <b>No one</b>."
+          }
+        ],
+        part2Order: [
+          {
+            num: 11,
+            tokens: ["Please", "be", "quiet", "after", "everyone", "goes", "to", "bed."],
+            shuffled: ["goes", "everyone", "Please", "bed.", "after", "quiet", "to", "be"],
+            answer: "Please be quiet after everyone goes to bed.",
+            explain: "Cấu trúc: <b>Please be quiet after everyone goes to bed.</b> (Hãy giữ yên lặng sau khi mọi người đi ngủ.)"
+          },
+          {
+            num: 12,
+            tokens: ["I", "cannot", "find", "my", "new", "trainers", "anywhere."],
+            shuffled: ["new", "anywhere.", "cannot", "I", "trainers", "my", "find"],
+            answer: "I cannot find my new trainers anywhere.",
+            explain: "Cấu trúc: <b>I cannot find my new trainers anywhere.</b> (Tôi không thể tìm thấy đôi giày thể thao mới của mình ở đâu cả.)"
+          }
+        ],
+        part3Html: `
+          Last Saturday, our family stayed at home. Mum cleaned the bathroom and put a new bottle of soap next to the mirror.
+          <strong>(13)</strong> <select class="inline-select" id="test2-q13" onchange="onAnswerChange('test2', 13, this.value)">
+            <option value="">-- chọn --</option>
+            <option value="After">After</option>
+            <option value="Before">Before</option>
+            <option value="But">But</option>
+          </select> cleaning the kitchen, she took a shower. My older brother William played chess with his friend. He didn't want
+          <strong>(14)</strong> <select class="inline-select" id="test2-q14" onchange="onAnswerChange('test2', 14, this.value)">
+            <option value="">-- chọn --</option>
+            <option value="anyone">anyone</option>
+            <option value="someone">someone</option>
+            <option value="no one">no one</option>
+          </select> to talk to him because he was thinking hard! Meanwhile, little Emma threw her toys
+          <strong>(15)</strong> <select class="inline-select" id="test2-q15" onchange="onAnswerChange('test2', 15, this.value)">
+            <option value="">-- chọn --</option>
+            <option value="everywhere">everywhere</option>
+            <option value="anywhere">anywhere</option>
+            <option value="nowhere">nowhere</option>
+          </select> in the living room. Dad helped her put
+          <strong>(16)</strong> <select class="inline-select" id="test2-q16" onchange="onAnswerChange('test2', 16, this.value)">
+            <option value="">-- chọn --</option>
+            <option value="everything">everything</option>
+            <option value="anything">anything</option>
+            <option value="nothing">nothing</option>
+          </select> back into the big toy box.
+        `,
+        part3Checks: [
+          { num: 13, answer: "After", explain: "<b>After</b> (Sau khi): Sau khi dọn bếp, mẹ đi tắm." },
+          { num: 14, answer: "anyone", explain: "<b>anyone</b>: Câu phủ định (<b>didn't want</b>) dùng <b>anyone</b>." },
+          { num: 15, answer: "everywhere", explain: "<b>everywhere</b>: Bé Emma ném đồ chơi khắp nơi." },
+          { num: 16, answer: "everything", explain: "<b>everything</b>: Bố giúp bé cất mọi thứ lại vào hộp đồ chơi." }
+        ],
+        part3Tf: {
+          num: 17,
+          prompt: "True or False: \"Emma helped Dad clean the bathroom.\"",
+          options: ["True", "False"],
+          answer: "False",
+          explain: "<b>False</b>. Mẹ là người dọn phòng tắm; còn bố giúp Emma cất đồ chơi vào hộp."
+        },
+        part4: [
+          {
+            num: 18,
+            speaker: "Mum",
+            line: "\"Can I throw this old paper in the bin?\"",
+            options: [
+              "A. No, don't! The bin is already full.",
+              "B. Yes, it's a very clever game.",
+              "C. No, my violin is broken."
+            ],
+            answer: "A. No, don't! The bin is already full.",
+            explain: "Mẹ hỏi có thể vứt giấy cũ vào thùng rác không -> đáp lại: <i>Không, đừng ạ! Thùng rác đầy rồi.</i>"
+          },
+          {
+            num: 19,
+            speaker: "William",
+            line: "\"Why is Harry's room so loud?\"",
+            options: [
+              "A. Because he's playing his drums again.",
+              "B. Because everyone is sleeping.",
+              "C. Because the fridge is empty."
+            ],
+            answer: "A. Because he's playing his drums again.",
+            explain: "William hỏi sao phòng Harry ồn thế -> đáp lại: <i>Vì cậu ấy lại đang chơi trống đấy.</i>"
+          },
+          {
+            num: 20,
+            speaker: "Holly",
+            line: "\"Do you want something to drink?\"",
+            options: [
+              "A. I put it on the desk.",
+              "B. Yes, please! A glass of cold milk.",
+              "C. Everyone is in the living room."
+            ],
+            answer: "B. Yes, please! A glass of cold milk.",
+            explain: "Holly mời đồ uống -> đáp lại lịch sự: <i>Có, làm ơn nhé! Một ly sữa lạnh.</i>"
+          }
+        ]
+      }
+    };
+
+    // Trạng thái làm bài độc lập cho từng đề
+    const state = {
+      currentTest: "test1",
+      test1: { answers: {}, orderIndices: { 11: [], 12: [] }, submitted: false, score: null },
+      test2: { answers: {}, orderIndices: { 11: [], 12: [] }, submitted: false, score: null }
+    };
+
+    function formatVN(num) {
+      return Number.isInteger(num)
+        ? String(num)
+        : num.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
+    }
+
+    function getComment(score) {
+      if (score >= 9) return "Xuất sắc! Em đã hiểu bài rất tốt.";
+      if (score >= 7) return "Rất tốt! Em đã nắm được phần lớn nội dung.";
+      if (score >= 5) return "Em đã hiểu những ý chính. Hãy xem lại một vài phần nhé.";
+      return "Em hãy đọc lại bài và thử thêm một lần nữa nhé.";
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // Render HTML cho một đề
+    function renderTest(testId) {
+      const data = TESTS_DATA[testId];
+      const container = document.getElementById(`panel-${testId}`);
+
+      const wordBankHtml = data.wordBank
+        .map(w => `<span class="bank-chip">${w}</span>`)
+        .join("");
+
+      const part1Html = data.part1.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text">
+            <span class="q-num">${q.num}</span>
+            <span>${q.prompt}</span>
+          </div>
+          <select class="vocab-select" id="${testId}-q${q.num}" onchange="onAnswerChange('${testId}', ${q.num}, this.value)">
+            <option value="">-- Chọn từ phù hợp --</option>
+            ${data.wordBank.map(w => `<option value="${escapeAttr(w)}">${w}</option>`).join("")}
+          </select>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      const part2McqHtml = data.part2Mcq.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text">
+            <span class="q-num">${q.num}</span>
+            <span>${q.prompt}</span>
+          </div>
+          <div class="options-grid">
+            ${q.options.map((opt, idx) => `
+              <label class="option-label" id="${testId}-opt-${q.num}-${idx}">
+                <input type="radio" name="${testId}-q${q.num}" value="${escapeAttr(opt)}"
+                  onchange="onRadioChange('${testId}', ${q.num}, ${idx}, this.value)" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      const part2OrderHtml = data.part2Order.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text">
+            <span class="q-num">${q.num}</span>
+            <span>Sắp xếp các thẻ từ sau thành câu hoàn chỉnh (bấm vào từng từ):</span>
+          </div>
+          <div class="word-order-zone" id="${testId}-zone-${q.num}">
+            <span class="word-order-placeholder">Bấm vào các thẻ từ bên dưới để ghép câu...</span>
+          </div>
+          <div class="word-bank-tiles" id="${testId}-tiles-${q.num}">
+            ${q.shuffled.map((tok, idx) => `
+              <button type="button" class="word-tile" id="${testId}-tile-${q.num}-${idx}"
+                onclick="pickWord('${testId}', ${q.num}, ${idx})">${tok}</button>
+            `).join("")}
+          </div>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn" onclick="undoWord('${testId}', ${q.num})">↶ Hoàn tác 1 từ</button>
+            <button type="button" class="mini-btn" onclick="clearWordOrder('${testId}', ${q.num})">↺ Làm lại câu này</button>
+          </div>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      const part3Feedbacks = data.part3Checks.map(c => `
+        <div class="feedback-box" id="${testId}-fb-${c.num}"></div>
+      `).join("");
+
+      const tf = data.part3Tf;
+      const part3TfHtml = `
+        <div class="question-item" id="${testId}-card-${tf.num}">
+          <div class="q-text">
+            <span class="q-num">${tf.num}</span>
+            <span>${tf.prompt}</span>
+          </div>
+          <div class="options-grid" style="max-width: 360px;">
+            ${tf.options.map((opt, idx) => `
+              <label class="option-label" id="${testId}-opt-${tf.num}-${idx}">
+                <input type="radio" name="${testId}-q${tf.num}" value="${escapeAttr(opt)}"
+                  onchange="onRadioChange('${testId}', ${tf.num}, ${idx}, this.value)" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="${testId}-fb-${tf.num}"></div>
+        </div>
+      `;
+
+      const part4Html = data.part4.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text">
+            <span class="q-num">${q.num}</span>
+            <span>Chọn câu đáp lại tự nhiên nhất:</span>
+          </div>
+          <div class="dialogue-prompt"><strong>${q.speaker}:</strong> ${q.line}</div>
+          <div class="options-stack">
+            ${q.options.map((opt, idx) => `
+              <label class="option-label" id="${testId}-opt-${q.num}-${idx}">
+                <input type="radio" name="${testId}-q${q.num}" value="${escapeAttr(opt)}"
+                  onchange="onRadioChange('${testId}', ${q.num}, ${idx}, this.value)" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      container.innerHTML = `
+        <!-- Thông tin học sinh & tiến độ -->
+        <div class="info-card">
+          <div class="student-grid">
+            <div class="field">
+              <label for="${testId}-name">Họ và tên học sinh</label>
+              <input type="text" id="${testId}-name" placeholder="Ví dụ: Nguyễn Minh Anh" />
+            </div>
+            <div class="field">
+              <label for="${testId}-class">Lớp</label>
+              <input type="text" id="${testId}-class" placeholder="Ví dụ: 5A" />
+            </div>
+          </div>
+          <div class="progress-row">
+            <span id="${testId}-progress-text">Đã trả lời: 0 / 20 câu</span>
+            <span>Tổng điểm: <strong>10 điểm</strong> (0,5 điểm / câu)</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="${testId}-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Bảng kết quả sau khi nộp -->
+        <div class="result-banner" id="${testId}-result">
+          <div style="font-weight:700; color:var(--muted);">KẾT QUẢ BÀI LÀM • ${data.title}</div>
+          <div class="result-score" id="${testId}-result-score">0 / 10</div>
+          <div class="result-comment" id="${testId}-result-comment"></div>
+          <div class="result-meta" id="${testId}-result-meta"></div>
+        </div>
+
+        <!-- Part 1 -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Part 1: Từ vựng &amp; Ngữ nghĩa (Vocabulary &amp; Definitions)</h2>
+            <span class="section-pts">4 câu • 2 điểm</span>
+          </div>
+          <div class="word-bank">
+            <span class="word-bank-label">Hộp từ gợi ý:</span>
+            ${wordBankHtml}
+          </div>
+          ${part1Html}
+        </div>
+
+        <!-- Part 2 -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Part 2: Ngữ pháp &amp; Cấu trúc câu (every- / some- / no- / any-)</h2>
+            <span class="section-pts">8 câu • 4 điểm</span>
+          </div>
+          ${part2McqHtml}
+          ${part2OrderHtml}
+        </div>
+
+        <!-- Part 3 -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Part 3: Đọc hiểu &amp; Hoàn thiện đoạn văn (Reading &amp; Gap-fill)</h2>
+            <span class="section-pts">5 câu • 2,5 điểm</span>
+          </div>
+          <div class="reading-box">${data.part3Html}</div>
+          <div id="${testId}-part3-feedbacks" style="margin-bottom: 14px;">
+            ${part3Feedbacks}
+          </div>
+          ${part3TfHtml}
+        </div>
+
+        <!-- Part 4 -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Part 4: Hội thoại &amp; Tình huống ngắn (Dialogue &amp; Responses)</h2>
+            <span class="section-pts">3 câu • 1,5 điểm</span>
+          </div>
+          ${part4Html}
+        </div>
+
+        <!-- Thanh nút hành động -->
+        <div class="action-bar">
+          <button type="button" class="btn-primary" onclick="requestSubmit('${testId}')">Nộp bài</button>
+          <button type="button" class="btn-secondary" onclick="resetTest('${testId}')">Làm lại đề này</button>
+        </div>
+      `;
+    }
+
+    // Chuyển đề không mất dữ liệu
+    function switchTest(testId) {
+      state.currentTest = testId;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-selected", "false");
+      });
+      document.getElementById(`tab-${testId}`).classList.add("active");
+      document.getElementById(`tab-${testId}`).setAttribute("aria-selected", "true");
+
+      document.querySelectorAll(".test-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`panel-${testId}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function onAnswerChange(testId, qNum, value) {
+      if (value) {
+        state[testId].answers[qNum] = value;
+      } else {
+        delete state[testId].answers[qNum];
+      }
+      updateProgress(testId);
+    }
+
+    function onRadioChange(testId, qNum, chosenIdx, value) {
+      state[testId].answers[qNum] = value;
+      const card = document.getElementById(`${testId}-card-${qNum}`);
+      if (card) {
+        card.querySelectorAll(".option-label").forEach(lbl => lbl.classList.remove("selected"));
+        const activeLbl = document.getElementById(`${testId}-opt-${qNum}-${chosenIdx}`);
+        if (activeLbl) activeLbl.classList.add("selected");
+      }
+      updateProgress(testId);
+    }
+
+    // Word-ordering handlers
+    function pickWord(testId, qNum, tileIdx) {
+      const picked = state[testId].orderIndices[qNum];
+      if (picked.includes(tileIdx)) return;
+      picked.push(tileIdx);
+      renderWordOrder(testId, qNum);
+    }
+
+    function undoWord(testId, qNum) {
+      const picked = state[testId].orderIndices[qNum];
+      if (picked.length === 0) return;
+      picked.pop();
+      renderWordOrder(testId, qNum);
+    }
+
+    function clearWordOrder(testId, qNum) {
+      state[testId].orderIndices[qNum] = [];
+      renderWordOrder(testId, qNum);
+    }
+
+    function renderWordOrder(testId, qNum) {
+      const qData = TESTS_DATA[testId].part2Order.find(x => x.num === qNum);
+      const picked = state[testId].orderIndices[qNum];
+      const zone = document.getElementById(`${testId}-zone-${qNum}`);
+
+      // Reset all tile buttons state
+      qData.shuffled.forEach((_, idx) => {
+        const btn = document.getElementById(`${testId}-tile-${qNum}-${idx}`);
+        if (btn) btn.disabled = picked.includes(idx);
+      });
+
+      if (picked.length === 0) {
+        zone.innerHTML = `<span class="word-order-placeholder">Bấm vào các thẻ từ bên dưới để ghép câu...</span>`;
+        delete state[testId].answers[qNum];
+      } else {
+        zone.innerHTML = picked.map((idx, pos) => `
+          <button type="button" class="word-tile placed" onclick="removeWordAt('${testId}', ${qNum}, ${pos})">${qData.shuffled[idx]}</button>
+        `).join("");
+        state[testId].answers[qNum] = picked.map(idx => qData.shuffled[idx]).join(" ");
+      }
+      updateProgress(testId);
+    }
+
+    function removeWordAt(testId, qNum, pos) {
+      state[testId].orderIndices[qNum].splice(pos, 1);
+      renderWordOrder(testId, qNum);
+    }
+
+    function updateProgress(testId) {
+      const answered = Object.keys(state[testId].answers).length;
+      document.getElementById(`${testId}-progress-text`).textContent = `Đã trả lời: ${answered} / 20 câu`;
+      document.getElementById(`${testId}-progress-bar`).style.width = `${(answered / 20) * 100}%`;
+    }
+
+    // Xác nhận trước khi nộp nếu còn câu trống
+    function requestSubmit(testId) {
+      state.currentTest = testId;
+      const answered = Object.keys(state[testId].answers).length;
+      if (answered < 20) {
+        document.getElementById("confirmModalText").textContent =
+          "Em vẫn còn câu chưa trả lời. Em có muốn nộp bài không?";
+        document.getElementById("confirmModal").classList.add("show");
+      } else {
+        gradeTest(testId);
+      }
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("show");
+    }
+
+    function forceSubmitCurrentTest() {
+      closeConfirmModal();
+      gradeTest(state.currentTest);
+    }
+
+    function setCardFeedback(testId, qNum, isCorrect, correctText, explain) {
+      const card = document.getElementById(`${testId}-card-${qNum}`);
+      const fb = document.getElementById(`${testId}-fb-${qNum}`);
+      if (card) {
+        card.classList.remove("correct", "wrong");
+        card.classList.add(isCorrect ? "correct" : "wrong");
+      }
+      if (fb) {
+        fb.classList.remove("ok", "err");
+        fb.classList.add("show", isCorrect ? "ok" : "err");
+        if (isCorrect) {
+          fb.innerHTML = `✅ <strong>Chính xác!</strong> (+0,5 điểm)`;
+        } else {
+          fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án đúng: <strong>${correctText}</strong><br/><span>Giải thích: ${explain}</span>`;
+        }
+      }
+    }
+
+    // Chấm điểm tự động
+    function gradeTest(testId) {
+      const data = TESTS_DATA[testId];
+      const answers = state[testId].answers;
+      let correctCount = 0;
+
+      // Part 1
+      data.part1.forEach(q => {
+        const ok = (answers[q.num] || "") === q.answer;
+        if (ok) correctCount++;
+        setCardFeedback(testId, q.num, ok, q.answer, q.explain);
+      });
+
+      // Part 2 MCQ
+      data.part2Mcq.forEach(q => {
+        const ok = (answers[q.num] || "") === q.answer;
+        if (ok) correctCount++;
+        setCardFeedback(testId, q.num, ok, q.answer, q.explain);
+      });
+
+      // Part 2 Word Order
+      data.part2Order.forEach(q => {
+        const userAns = (answers[q.num] || "").trim().replace(/\s+/g, " ");
+        const ok = userAns === q.answer;
+        if (ok) correctCount++;
+        setCardFeedback(testId, q.num, ok, q.answer, q.explain);
+      });
+
+      // Part 3 Inline Gap-fill
+      data.part3Checks.forEach(c => {
+        const sel = document.getElementById(`${testId}-q${c.num}`);
+        const ok = (answers[c.num] || "") === c.answer;
+        if (ok) correctCount++;
+        if (sel) {
+          sel.style.borderColor = ok ? "var(--green)" : "var(--red-primary)";
+          sel.style.background = ok ? "var(--green-soft)" : "var(--red-soft)";
+          sel.style.color = ok ? "#14532d" : "#7f1d1d";
+        }
+        const fb = document.getElementById(`${testId}-fb-${c.num}`);
+        if (fb) {
+          fb.classList.remove("ok", "err");
+          fb.classList.add("show", ok ? "ok" : "err");
+          fb.innerHTML = ok
+            ? `✅ <strong>Câu ${c.num} đúng!</strong> (+0,5 điểm)`
+            : `❌ <strong>Câu ${c.num} chưa đúng.</strong> Đáp án đúng: <strong>${c.answer}</strong> — ${c.explain}`;
+        }
+      });
+
+      // Part 3 True/False
+      const tf = data.part3Tf;
+      const tfOk = (answers[tf.num] || "") === tf.answer;
+      if (tfOk) correctCount++;
+      setCardFeedback(testId, tf.num, tfOk, tf.answer, tf.explain);
+
+      // Part 4 Dialogue
+      data.part4.forEach(q => {
+        const ok = (answers[q.num] || "") === q.answer;
+        if (ok) correctCount++;
+        setCardFeedback(testId, q.num, ok, q.answer, q.explain);
+      });
+
+      const score = correctCount * 0.5;
+      state[testId].submitted = true;
+      state[testId].score = score;
+
+      const studentName = (document.getElementById(`${testId}-name`).value || "").trim() || "Học sinh";
+      const studentClass = (document.getElementById(`${testId}-class`).value || "").trim() || "Chưa ghi lớp";
+
+      document.getElementById(`${testId}-result-score`).textContent = `${formatVN(score)} / 10`;
+      document.getElementById(`${testId}-result-comment`).textContent = getComment(score);
+      document.getElementById(`${testId}-result-meta`).textContent =
+        `Học sinh: ${studentName} • Lớp: ${studentClass} • Số câu đúng: ${correctCount}/20 câu`;
+      document.getElementById(`${testId}-result`).classList.add("show");
+
+      document.getElementById(`badge-${testId}`).textContent = `${formatVN(score)}/10`;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Làm lại đề
+    function resetTest(testId) {
+      const prevName = document.getElementById(`${testId}-name`).value;
+      const prevClass = document.getElementById(`${testId}-class`).value;
+      state[testId] = { answers: {}, orderIndices: { 11: [], 12: [] }, submitted: false, score: null };
+      renderTest(testId);
+      document.getElementById(`${testId}-name`).value = prevName;
+      document.getElementById(`${testId}-class`).value = prevClass;
+      document.getElementById(`badge-${testId}`).textContent = "Chưa nộp";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Khởi tạo cả 2 đề ngay khi mở trang
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTest("test1");
+      renderTest("test2");
+    });
+  </script>
+</body>
+</html>
