@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starters Practice Tests – Unit 2: At home</title>
+  <style>
+    :root {
+      --red-primary: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fca5a5;
+      --white: #ffffff;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-border: #86efac;
+      --shadow: 0 4px 16px rgba(220, 38, 38, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #fff1f2 0%, var(--bg) 260px);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%);
+      color: var(--white);
+      padding: 20px 16px;
+      box-shadow: 0 4px 18px rgba(185, 28, 28, 0.25);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 14px;
+      font-size: 0.96rem;
+      opacity: 0.95;
+    }
+
+    .header-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .header-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .header-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fee2e2;
+    }
+
+    .header-field input,
+    .header-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+    }
+
+    .header-guide {
+      font-size: 0.92rem;
+      background: rgba(0, 0, 0, 0.14);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Tabs */
+    .test-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      flex: 1 1 240px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--red-dark);
+      border-color: var(--white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .tab-badge {
+      font-size: 0.84rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    /* Main */
+    .container {
+      max-width: 960px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
+
+    .progress-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--red-primary);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red-primary), #f87171);
+      transition: width 0.25s ease;
+    }
+
+    /* Result Banner */
+    .result-banner {
+      display: none;
+      background: var(--white);
+      border: 2.5px solid var(--red-primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .result-banner.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-score {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--red-primary);
+      margin: 4px 0;
+    }
+
+    .result-comment {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 6px;
+    }
+
+    .result-meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--red-soft);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--red-dark);
+    }
+
+    .section-pts {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* SVG Illustration wrapper */
+    .svg-showcase {
+      background: #fffafa;
+      border: 1.5px solid var(--red-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .svg-showcase svg {
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Small Cat Preposition SVGs */
+    .cat-svg-box {
+      max-width: 240px;
+      margin: 8px 0 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+    }
+
+    .cat-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Question Item */
+    .question-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .question-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-item.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .question-item.wrong {
+      border-color: var(--red-primary);
+      background: var(--red-soft);
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      background: var(--red-primary);
+      color: var(--white);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .question-item.correct .q-num {
+      background: var(--green);
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--white);
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--red-primary);
+      background: #fff8f8;
+    }
+
+    .option-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-label.selected {
+      border-color: var(--red-primary);
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    /* Dropdown */
+    select.q-select {
+      min-width: 200px;
+      max-width: 100%;
+      padding: 9px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.q-select:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    /* Word Order Tiles */
+    .word-order-zone {
+      min-height: 54px;
+      border: 2px dashed var(--red-border);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fffafa;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .word-order-placeholder {
+      color: #94a3b8;
+      font-style: italic;
+      font-size: 0.94rem;
+    }
+
+    .word-bank-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .word-tile {
+      border: 1.5px solid var(--red-primary);
+      background: var(--white);
+      color: var(--red-dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: all 0.15s ease;
+    }
+
+    .word-tile:hover:not(:disabled) {
+      background: var(--red-soft);
+      transform: translateY(-1px);
+    }
+
+    .word-tile.placed {
+      background: var(--red-primary);
+      color: var(--white);
+    }
+
+    .word-tile:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Reading Box */
+    .reading-box {
+      background: #fffafa;
+      border: 1.5px solid var(--red-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    /* Dialogue Prompt */
+    .dialogue-prompt {
+      background: #f8fafc;
+      border-left: 4px solid var(--red-primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 1.04rem;
+    }
+
+    /* Feedback */
+    .feedback-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-soft);
+      color: #14532d;
+      border: 1px solid var(--green-border);
+    }
+
+    .feedback-box.err {
+      background: var(--red-soft);
+      color: #7f1d1d;
+      border: 1px solid var(--red-border);
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+      color: var(--white);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--red-dark);
+      border: 2px solid var(--red-primary);
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--red-soft);
+    }
+
+    .test-panel {
+      display: none;
+    }
+
+    .test-panel.active {
+      display: block;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      border-top: 5px solid var(--red-primary);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--red-dark);
+    }
+
+    .modal-desc {
+      margin: 0 0 20px;
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="brand-title">Starters Practice Tests – Unit 2: At home</h1>
+      <p class="brand-subtitle">Luyện tập Cambridge Pre A1 Starters • Offline hoàn toàn • 2 đề × 20 câu (10 điểm/đề)</p>
+
+      <div class="header-form">
+        <div class="header-field">
+          <label for="studentName">Họ tên học sinh</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Trần Gia Bảo" />
+        </div>
+        <div class="header-field">
+          <label for="studentClass">Lớp</label>
+          <select id="studentClass">
+            <option value="Lớp 3">Lớp 3</option>
+            <option value="Lớp 4">Lớp 4</option>
+            <option value="Lớp 5">Lớp 5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="header-guide">
+        <strong>Hướng dẫn:</strong> Nhìn kỹ hình minh họa ngay trên trang, bấm chọn đáp án hoặc bấm vào các ô từ để ghép câu. Khi chuyển giữa 2 đề, bài làm của em vẫn được giữ nguyên.
+      </div>
+
+      <div class="test-tabs" role="tablist">
+        <button class="tab-btn active" id="tab-test1" onclick="switchTest('test1')" role="tab" aria-selected="true">
+          <span>Đề 1: Living Room &amp; Things</span>
+          <span class="tab-badge" id="badge-test1">Chưa nộp</span>
+        </button>
+        <button class="tab-btn" id="tab-test2" onclick="switchTest('test2')" role="tab" aria-selected="false">
+          <span>Đề 2: Sam's Bedroom &amp; Positions</span>
+          <span class="tab-badge" id="badge-test2">Chưa nộp</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="panel-test1" class="test-panel active"></section>
+    <section id="panel-test2" class="test-panel"></section>
+  </main>
+
+  <!-- Custom Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title">Xác nhận nộp bài</h3>
+      <p class="modal-desc">Em vẫn còn câu chưa trả lời. Em có muốn nộp bài không?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeConfirmModal()">Quay lại làm tiếp</button>
+        <button type="button" class="btn-primary" style="padding: 12px 24px;" onclick="forceSubmit()">Vẫn nộp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== HÌNH MINH HỌA SVG TRỰC TIẾP TRONG HTML ======
+    const LIVING_ROOM_SVG = `
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" aria-label="Sơ đồ phòng khách Unit 2 At home">
+        <!-- Wall & Floor -->
+        <rect x="0" y="0" width="820" height="230" fill="#fef3c7"/>
+        <rect x="0" y="230" width="820" height="110" fill="#cbd5e1"/>
+        <!-- Window (1) -->
+        <rect x="24" y="34" width="120" height="108" fill="#bae6fd" stroke="#78350f" stroke-width="6"/>
+        <line x1="84" y1="34" x2="84" y2="142" stroke="#78350f" stroke-width="4"/>
+        <line x1="24" y1="88" x2="144" y2="88" stroke="#78350f" stroke-width="4"/>
+        <circle cx="84" cy="24" r="11" fill="#dc2626"/><text x="84" y="28" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+        <!-- Television (7) -->
+        <rect x="34" y="158" width="106" height="66" rx="6" fill="#1e293b" stroke="#475569" stroke-width="4"/>
+        <rect x="42" y="166" width="90" height="50" fill="#38bdf8"/>
+        <circle cx="87" cy="191" r="10" fill="#f97316"/>
+        <rect x="64" y="224" width="46" height="8" fill="#334155"/>
+        <circle cx="24" cy="190" r="11" fill="#dc2626"/><text x="24" y="194" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">7</text>
+        <!-- Mirror (3) -->
+        <rect x="200" y="30" width="110" height="86" rx="8" fill="#e0f2fe" stroke="#b45309" stroke-width="6"/>
+        <line x1="220" y1="45" x2="245" y2="98" stroke="#fff" stroke-width="4" opacity="0.7"/>
+        <circle cx="255" cy="22" r="11" fill="#dc2626"/><text x="255" y="26" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+        <!-- Picture (4) -->
+        <rect x="345" y="42" width="110" height="72" fill="#93c5fd" stroke="#92400e" stroke-width="5"/>
+        <polygon points="365,98 400,62 425,98" fill="#fff"/>
+        <rect x="345" y="96" width="110" height="18" fill="#0284c7"/>
+        <circle cx="400" cy="30" r="11" fill="#dc2626"/><text x="400" y="34" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+        <!-- Lamp (8) -->
+        <rect x="328" y="160" width="10" height="58" fill="#b45309"/>
+        <polygon points="310,160 356,160 344,126 322,126" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+        <circle cx="333" cy="116" r="11" fill="#dc2626"/><text x="333" y="120" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">8</text>
+        <!-- Bookcase (5) -->
+        <rect x="560" y="26" width="112" height="190" fill="#78350f" stroke="#451a03" stroke-width="4"/>
+        <rect x="570" y="40" width="92" height="36" fill="#fef3c7"/>
+        <rect x="576" y="48" width="14" height="28" fill="#ef4444"/><rect x="593" y="52" width="12" height="24" fill="#3b82f6"/><rect x="610" y="46" width="15" height="30" fill="#22c55e"/>
+        <rect x="570" y="90" width="92" height="36" fill="#fef3c7"/>
+        <rect x="578" y="98" width="18" height="28" fill="#f59e0b"/><rect x="600" y="96" width="14" height="30" fill="#8b5cf6"/>
+        <rect x="570" y="140" width="92" height="36" fill="#fef3c7"/>
+        <rect x="576" y="148" width="16" height="28" fill="#06b6d4"/><rect x="596" y="150" width="20" height="26" fill="#ec4899"/>
+        <circle cx="616" cy="16" r="11" fill="#dc2626"/><text x="616" y="20" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+        <!-- Door (6) -->
+        <rect x="706" y="28" width="92" height="202" fill="#ffffff" stroke="#64748b" stroke-width="5"/>
+        <rect x="720" y="44" width="64" height="68" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="720" y="128" width="64" height="84" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="722" cy="122" r="5" fill="#475569"/>
+        <circle cx="752" cy="16" r="11" fill="#dc2626"/><text x="752" y="20" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+        <!-- Red Rug (11) -->
+        <rect x="190" y="236" width="360" height="72" rx="10" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+        <circle cx="526" cy="288" r="12" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="526" y="292" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold">11</text>
+        <!-- Cat sleeping on red rug -->
+        <ellipse cx="268" cy="264" rx="22" ry="12" fill="#f59e0b"/>
+        <circle cx="248" cy="258" r="10" fill="#f59e0b"/>
+        <polygon points="241,250 245,240 250,250" fill="#f59e0b"/>
+        <polygon points="249,250 254,240 258,250" fill="#f59e0b"/>
+        <text x="268" y="294" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">Sam's cat</text>
+        <!-- Blue Sofa (9) -->
+        <rect x="366" y="144" width="180" height="62" rx="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+        <rect x="358" y="196" width="196" height="44" rx="10" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/>
+        <rect x="392" y="168" width="34" height="28" rx="6" fill="#facc15"/>
+        <rect x="486" y="168" width="34" height="28" rx="6" fill="#f97316"/>
+        <circle cx="456" cy="176" r="12" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="456" y="180" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold">9</text>
+        <!-- Brown Table (10) -->
+        <rect x="320" y="254" width="150" height="20" rx="4" fill="#92400e"/>
+        <rect x="330" y="274" width="12" height="36" fill="#78350f"/>
+        <rect x="448" y="274" width="12" height="36" fill="#78350f"/>
+        <circle cx="395" cy="264" r="11" fill="#dc2626"/><text x="395" y="268" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">10</text>
+        <!-- Purple Armchair (12) -->
+        <rect x="572" y="202" width="110" height="72" rx="14" fill="#a855f7" stroke="#6b21a8" stroke-width="3"/>
+        <rect x="560" y="242" width="134" height="58" rx="12" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>
+        <circle cx="627" cy="272" r="12" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="627" y="276" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold">12</text>
+        <!-- Label Legend strip -->
+        <rect x="0" y="314" width="820" height="26" fill="#1e293b"/>
+        <text x="410" y="331" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">
+          1: window (cửa sổ) • 3: mirror (gương) • 4: picture (tranh) • 5: bookcase (kệ sách) • 6: door (cửa) • 7: TV • 8: lamp (đèn) • 9: sofa • 10: table • 11: rug • 12: armchair
+        </text>
+      </svg>
+    `;
+
+    const CAT_SVGS = {
+      under: `
+        <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="220" height="120" fill="#fff7ed"/>
+          <rect x="20" y="32" width="180" height="24" rx="6" fill="#3b82f6"/>
+          <rect x="20" y="56" width="14" height="52" fill="#92400e"/>
+          <rect x="186" y="56" width="14" height="52" fill="#92400e"/>
+          <rect x="20" y="20" width="28" height="18" rx="6" fill="#e2e8f0"/>
+          <!-- Cat under bed -->
+          <ellipse cx="110" cy="92" rx="22" ry="12" fill="#64748b"/>
+          <circle cx="90" cy="84" r="11" fill="#64748b"/>
+          <polygon points="82,76 86,66 92,75" fill="#64748b"/>
+          <polygon points="92,75 97,66 100,76" fill="#64748b"/>
+          <circle cx="86" cy="82" r="2" fill="#fff"/><circle cx="94" cy="82" r="2" fill="#fff"/>
+          <text x="110" y="114" font-size="11" fill="#475569" text-anchor="middle" font-weight="bold">Hình 1: Mèo &amp; cái giường</text>
+        </svg>`,
+      infront: `
+        <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="220" height="120" fill="#fff7ed"/>
+          <rect x="65" y="10" width="90" height="90" fill="#f59e0b" stroke="#92400e" stroke-width="4"/>
+          <circle cx="140" cy="58" r="5" fill="#78350f"/>
+          <!-- Mat -->
+          <rect x="52" y="90" width="116" height="18" rx="4" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <!-- Cat in front of door -->
+          <ellipse cx="105" cy="82" rx="16" ry="14" fill="#64748b"/>
+          <circle cx="105" cy="62" r="11" fill="#64748b"/>
+          <polygon points="96,54 100,44 105,53" fill="#64748b"/>
+          <polygon points="105,53 110,44 114,54" fill="#64748b"/>
+          <circle cx="101" cy="60" r="2" fill="#fff"/><circle cx="109" cy="60" r="2" fill="#fff"/>
+          <text x="110" y="116" font-size="11" fill="#475569" text-anchor="middle" font-weight="bold">Hình 2: Mèo &amp; cánh cửa</text>
+        </svg>`,
+      behind: `
+        <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="220" height="120" fill="#fff7ed"/>
+          <!-- Cat peeking behind sofa -->
+          <circle cx="164" cy="56" r="12" fill="#64748b"/>
+          <polygon points="154,48 158,38 164,46" fill="#64748b"/>
+          <polygon points="164,46 170,38 174,48" fill="#64748b"/>
+          <circle cx="162" cy="55" r="2" fill="#fff"/><circle cx="169" cy="55" r="2" fill="#fff"/>
+          <!-- Sofa in front -->
+          <rect x="30" y="34" width="128" height="46" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+          <rect x="24" y="64" width="140" height="36" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+          <text x="110" y="114" font-size="11" fill="#475569" text-anchor="middle" font-weight="bold">Hình 3: Mèo &amp; ghế sofa</text>
+        </svg>`,
+      between: `
+        <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="220" height="120" fill="#fff7ed"/>
+          <!-- Big brown dog -->
+          <rect x="28" y="36" width="38" height="58" rx="12" fill="#c2410c"/>
+          <circle cx="47" cy="28" r="14" fill="#c2410c"/>
+          <text x="47" y="106" font-size="10" fill="#7c2d12" text-anchor="middle" font-weight="bold">Dog 1</text>
+          <!-- Cat in between -->
+          <rect x="92" y="54" width="30" height="40" rx="10" fill="#64748b"/>
+          <circle cx="107" cy="44" r="11" fill="#64748b"/>
+          <polygon points="98,36 102,26 107,34" fill="#64748b"/>
+          <polygon points="107,34 112,26 116,36" fill="#64748b"/>
+          <text x="107" y="106" font-size="10" fill="#334155" text-anchor="middle" font-weight="bold">Cat</text>
+          <!-- Small yellow dog -->
+          <rect x="150" y="62" width="28" height="32" rx="10" fill="#eab308"/>
+          <circle cx="164" cy="54" r="11" fill="#eab308"/>
+          <text x="164" y="106" font-size="10" fill="#854d0e" text-anchor="middle" font-weight="bold">Dog 2</text>
+        </svg>`
+    };
+
+    // ====== DỮ LIỆU 2 ĐỀ THI CHUẨN PRE A1 STARTERS ======
+    const TESTS_DATA = {
+      test1: {
+        id: "test1",
+        title: "Đề 1: Living Room & Things",
+        partA: [
+          {
+            num: 1,
+            prompt: "You sit on this with your family in the living room. It is long and soft.",
+            options: ["sofa", "lamp", "window", "mirror"],
+            answer: "sofa",
+            explain: "<b>sofa</b> (ghế sofa) dài và êm để cả gia đình cùng ngồi trong phòng khách."
+          },
+          {
+            num: 2,
+            prompt: "You look at this on the wall to see your face.",
+            options: ["table", "mirror", "rug", "door"],
+            answer: "mirror",
+            explain: "<b>mirror</b> (cái gương) treo trên tường để soi mặt."
+          },
+          {
+            num: 3,
+            prompt: "There are many books on this.",
+            options: ["television", "armchair", "bookcase", "window"],
+            answer: "bookcase",
+            explain: "<b>bookcase</b> (kệ sách) có rất nhiều quyển sách đặt trên đó."
+          },
+          {
+            num: 4,
+            prompt: "You turn this on when it is dark in the room.",
+            options: ["lamp", "rug", "picture", "sofa"],
+            answer: "lamp",
+            explain: "<b>lamp</b> (đèn ngủ/đèn bàn) dùng để bật sáng khi trong phòng tối."
+          },
+          {
+            num: 5,
+            prompt: "You watch cartoons and football on this.",
+            options: ["door", "mirror", "television", "bookcase"],
+            answer: "television",
+            explain: "<b>television</b> (tivi) dùng để xem phim hoạt hình và bóng đá."
+          }
+        ],
+        partBSelect: [
+          {
+            num: 6,
+            svg: CAT_SVGS.under,
+            prompt: "Where's the cat? – It's ______ the bed.",
+            options: ["under", "behind", "between", "in front of"],
+            answer: "under",
+            explain: "<b>under</b> (ở dưới): Trong hình 1, con mèo đang nằm ở dưới gầm giường."
+          },
+          {
+            num: 7,
+            svg: CAT_SVGS.infront,
+            prompt: "Where's the cat? – It's ______ the door.",
+            options: ["under", "in front of", "behind", "between"],
+            answer: "in front of",
+            explain: "<b>in front of</b> (ở phía trước): Trong hình 2, con mèo đang ngồi trên thảm phía trước cửa."
+          },
+          {
+            num: 8,
+            svg: CAT_SVGS.behind,
+            prompt: "Where's the cat? – It's ______ the sofa.",
+            options: ["in front of", "under", "behind", "between"],
+            answer: "behind",
+            explain: "<b>behind</b> (ở phía sau): Trong hình 3, con mèo đang nấp sau ghế sofa."
+          },
+          {
+            num: 9,
+            svg: CAT_SVGS.between,
+            prompt: "Where's the cat? – It's ______ the dogs.",
+            options: ["between", "under", "behind", "on"],
+            answer: "between",
+            explain: "<b>between</b> (ở giữa): Trong hình 4, con mèo đứng giữa hai chú chó."
+          },
+          {
+            num: 10,
+            svg: "",
+            prompt: "Is this the bookcase? – Yes, ______.",
+            options: ["it is", "it isn't", "I am", "they are"],
+            answer: "it is",
+            explain: "Câu hỏi với <b>Is this ...?</b> -> trả lời khẳng định ngắn là <b>Yes, it is.</b>"
+          }
+        ],
+        partBOrder: [
+          {
+            num: 11,
+            shuffled: ["computer", "Where's", "?", "the"],
+            answer: "Where's the computer ?",
+            displayAnswer: "Where's the computer?",
+            explain: "Câu hỏi vị trí: <b>Where's the computer?</b> (Máy tính ở đâu?)"
+          },
+          {
+            num: 12,
+            shuffled: ["desk", "the", ".", "It's", "on"],
+            answer: "It's on the desk .",
+            displayAnswer: "It's on the desk.",
+            explain: "Câu trả lời vị trí: <b>It's on the desk.</b> (Nó ở trên bàn.)"
+          }
+        ],
+        readingText: `This is Sam's living room. There is a big blue sofa near the wall. A red rug is on the floor in front of the sofa. There is a brown table on the rug. The television is next to the window. There is a tall lamp next to the sofa, and a big purple armchair next to the table. Sam's cat is sleeping on the red rug.`,
+        partC: [
+          {
+            num: 13,
+            prompt: "There is a blue sofa in the living room.",
+            answer: "Yes",
+            explain: "<b>Yes</b>. Đoạn văn có câu: <i>\"There is a big blue sofa near the wall.\"</i>"
+          },
+          {
+            num: 14,
+            prompt: "The rug is green.",
+            answer: "No",
+            explain: "<b>No</b>. Tấm thảm màu đỏ (<i>\"A red rug\"</i>), không phải màu xanh lá."
+          },
+          {
+            num: 15,
+            prompt: "There is a table on the rug.",
+            answer: "Yes",
+            explain: "<b>Yes</b>. Đoạn văn có câu: <i>\"There is a brown table on the rug.\"</i>"
+          },
+          {
+            num: 16,
+            prompt: "The lamp is under the bed.",
+            answer: "No",
+            explain: "<b>No</b>. Cái đèn ở cạnh ghế sofa (<i>\"a tall lamp next to the sofa\"</i>)."
+          },
+          {
+            num: 17,
+            prompt: "Sam's cat is sleeping on the red rug.",
+            answer: "Yes",
+            explain: "<b>Yes</b>. Câu cuối ghi rõ: <i>\"Sam's cat is sleeping on the red rug.\"</i>"
+          }
+        ],
+        partD: [
+          {
+            num: 18,
+            speaker: "A",
+            line: "\"Which is the picture?\"",
+            options: ["This is the picture.", "It's blue.", "Yes, I do."],
+            answer: "This is the picture.",
+            explain: "Khi bạn hỏi <i>\"Which is the picture?\"</i> (Cái nào là bức tranh?), ta đáp: <b>This is the picture.</b>"
+          },
+          {
+            num: 19,
+            speaker: "A",
+            line: "\"Where's the computer?\"",
+            options: ["Yes, it is.", "It's on the desk.", "I'm fine."],
+            answer: "It's on the desk.",
+            explain: "Câu hỏi <b>Where's ...?</b> hỏi về vị trí -> trả lời: <b>It's on the desk.</b>"
+          },
+          {
+            num: 20,
+            speaker: "A",
+            line: "\"What colour is the radio?\"",
+            options: ["It's under the bed.", "No, it isn't.", "It's blue."],
+            answer: "It's blue.",
+            explain: "Câu hỏi <b>What colour ...?</b> hỏi về màu sắc -> trả lời: <b>It's blue.</b>"
+          }
+        ]
+      },
+
+      test2: {
+        id: "test2",
+        title: "Đề 2: Sam's Bedroom & Positions",
+        partA: [
+          {
+            num: 1,
+            prompt: "You open this to go into a room.",
+            options: ["door", "window", "rug", "radio"],
+            answer: "door",
+            explain: "<b>door</b> (cửa ra vào) là thứ em mở để đi vào phòng."
+          },
+          {
+            num: 2,
+            prompt: "You look outside through this.",
+            options: ["cupboard", "window", "clock", "sofa"],
+            answer: "window",
+            explain: "<b>window</b> (cửa sổ) giúp em nhìn ra bên ngoài."
+          },
+          {
+            num: 3,
+            prompt: "It's on the floor. It keeps your feet warm.",
+            options: ["lamp", "mirror", "rug", "radio"],
+            answer: "rug",
+            explain: "<b>rug</b> (tấm thảm) trải trên sàn nhà giúp giữ ấm đôi chân."
+          },
+          {
+            num: 4,
+            prompt: "You put your clothes or cups inside this.",
+            options: ["cupboard", "clock", "picture", "window"],
+            answer: "cupboard",
+            explain: "<b>cupboard</b> (tủ) dùng để cất quần áo hoặc cốc chén bên trong."
+          },
+          {
+            num: 5,
+            prompt: "You listen to music on this.",
+            options: ["box", "rug", "radio", "door"],
+            answer: "radio",
+            explain: "<b>radio</b> (đài radio) dùng để nghe nhạc."
+          }
+        ],
+        partBSelect: [
+          {
+            num: 6,
+            svg: "",
+            prompt: "______ is the clock? – It's on the wall.",
+            options: ["Where", "What", "Who", "How"],
+            answer: "Where",
+            explain: "Câu trả lời chỉ vị trí (<i>on the wall</i>) nên từ để hỏi là <b>Where</b>."
+          },
+          {
+            num: 7,
+            svg: "",
+            prompt: "What ______ is the box? – It's yellow.",
+            options: ["room", "colour", "name", "number"],
+            answer: "colour",
+            explain: "Câu trả lời chỉ màu sắc (<i>yellow</i>) nên hỏi là <b>What colour ...?</b>"
+          },
+          {
+            num: 8,
+            svg: "",
+            prompt: "The armchair is ______ the door and the window. (nằm giữa)",
+            options: ["under", "behind", "between", "on"],
+            answer: "between",
+            explain: "Cấu trúc <b>between A and B</b> nghĩa là ở giữa A và B."
+          },
+          {
+            num: 9,
+            svg: "",
+            prompt: "The small cat is hiding ______ the sofa so I can't see it. (phía sau)",
+            options: ["in front of", "behind", "between", "on"],
+            answer: "behind",
+            explain: "<b>behind</b> nghĩa là ở phía sau nên tôi không nhìn thấy con mèo."
+          },
+          {
+            num: 10,
+            svg: "",
+            prompt: "Is this a mirror? – No, ______.",
+            options: ["it is", "it isn't", "I'm not", "they aren't"],
+            answer: "it isn't",
+            explain: "Câu hỏi với <b>Is this ...?</b> -> trả lời phủ định ngắn là <b>No, it isn't.</b>"
+          }
+        ],
+        partBOrder: [
+          {
+            num: 11,
+            shuffled: ["bed", "under", "The", ".", "is", "the", "cat"],
+            answer: "The cat is under the bed .",
+            displayAnswer: "The cat is under the bed.",
+            explain: "Câu đúng: <b>The cat is under the bed.</b> (Con mèo ở dưới giường.)"
+          },
+          {
+            num: 12,
+            shuffled: ["lamp", "?", "What", "the", "is", "colour"],
+            answer: "What colour is the lamp ?",
+            displayAnswer: "What colour is the lamp?",
+            explain: "Câu hỏi màu sắc: <b>What colour is the lamp?</b> (Cái đèn màu gì?)"
+          }
+        ],
+        readingText: `Anna's bedroom is very nice. There is a blue bed next to the wall. Under the bed, there is a big box of toys. A computer is on the brown desk in front of the window. There is a red lamp on a small shelf next to the bed. A green clock is on the wall between the window and the door.`,
+        partC: [
+          {
+            num: 13,
+            prompt: "Anna's bed is blue.",
+            answer: "Yes",
+            explain: "<b>Yes</b>. Đoạn văn có câu: <i>\"There is a blue bed next to the wall.\"</i>"
+          },
+          {
+            num: 14,
+            prompt: "The box of toys is on the desk.",
+            answer: "No",
+            explain: "<b>No</b>. Hộp đồ chơi ở dưới giường (<i>\"Under the bed, there is a big box of toys.\"</i>)."
+          },
+          {
+            num: 15,
+            prompt: "The computer is on the brown desk.",
+            answer: "Yes",
+            explain: "<b>Yes</b>. Đoạn văn có câu: <i>\"A computer is on the brown desk...\"</i>"
+          },
+          {
+            num: 16,
+            prompt: "The lamp is red.",
+            answer: "Yes",
+            explain: "<b>Yes</b>. Đoạn văn có câu: <i>\"There is a red lamp on a small shelf...\"</i>"
+          },
+          {
+            num: 17,
+            prompt: "The clock is under the desk.",
+            answer: "No",
+            explain: "<b>No</b>. Đồng hồ treo trên tường giữa cửa sổ và cửa ra vào."
+          }
+        ],
+        partD: [
+          {
+            num: 18,
+            speaker: "A",
+            line: "\"Is this the bookcase?\"",
+            options: ["Yes, it is.", "It's red.", "Under the bed."],
+            answer: "Yes, it is.",
+            explain: "Câu hỏi <b>Is this ...?</b> -> trả lời khẳng định: <b>Yes, it is.</b>"
+          },
+          {
+            num: 19,
+            speaker: "A",
+            line: "\"Where's the yellow box?\"",
+            options: ["It's yellow.", "It's behind the door.", "No, it isn't."],
+            answer: "It's behind the door.",
+            explain: "Hỏi vị trí <b>Where's ...?</b> -> trả lời: <b>It's behind the door.</b>"
+          },
+          {
+            num: 20,
+            speaker: "A",
+            line: "\"OK. What colour is your computer?\"",
+            options: ["It's on the desk.", "Yes, it is.", "It's grey."],
+            answer: "It's grey.",
+            explain: "Hỏi màu sắc <b>What colour ...?</b> -> trả lời: <b>It's grey.</b>"
+          }
+        ]
+      }
+    };
+
+    const state = {
+      currentTest: "test1",
+      test1: { answers: {}, orderIndices: { 11: [], 12: [] }, submitted: false, score: null },
+      test2: { answers: {}, orderIndices: { 11: [], 12: [] }, submitted: false, score: null }
+    };
+
+    function formatVN(num) {
+      return Number.isInteger(num)
+        ? String(num)
+        : num.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
+    }
+
+    function getComment(score) {
+      if (score >= 9) return "Xuất sắc! Em đã hiểu bài rất tốt.";
+      if (score >= 7) return "Rất tốt! Em đã nắm được phần lớn nội dung.";
+      if (score >= 5) return "Em đã hiểu những ý chính. Hãy xem lại một vài phần nhé.";
+      return "Em hãy đọc lại bài và thử thêm một lần nữa nhé.";
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderTest(testId) {
+      const d = TESTS_DATA[testId];
+      const panel = document.getElementById(`panel-${testId}`);
+
+      const partAHtml = d.partA.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text"><span class="q-num">${q.num}</span><span>${q.prompt}</span></div>
+          <div class="options-grid">
+            ${q.options.map((opt, i) => `
+              <label class="option-label" id="${testId}-opt-${q.num}-${i}">
+                <input type="radio" name="${testId}-q${q.num}" value="${esc(opt)}"
+                  onchange="onRadio('${testId}', ${q.num}, ${i}, this.value)" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      const partBSelectHtml = d.partBSelect.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text"><span class="q-num">${q.num}</span><span>${q.prompt}</span></div>
+          ${q.svg ? `<div class="cat-svg-box">${q.svg}</div>` : ""}
+          <select class="q-select" id="${testId}-q${q.num}" onchange="onSelect('${testId}', ${q.num}, this.value)">
+            <option value="">-- Chọn đáp án --</option>
+            ${q.options.map(opt => `<option value="${esc(opt)}">${opt}</option>`).join("")}
+          </select>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      const partBOrderHtml = d.partBOrder.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text"><span class="q-num">${q.num}</span><span>Bấm vào các ô từ để sắp xếp thành câu đúng:</span></div>
+          <div class="word-order-zone" id="${testId}-zone-${q.num}">
+            <span class="word-order-placeholder">Bấm vào các thẻ từ bên dưới để ghép câu...</span>
+          </div>
+          <div class="word-bank-tiles">
+            ${q.shuffled.map((tok, i) => `
+              <button type="button" class="word-tile" id="${testId}-tile-${q.num}-${i}"
+                onclick="pickWord('${testId}', ${q.num}, ${i})">${tok}</button>
+            `).join("")}
+          </div>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn" onclick="undoWord('${testId}', ${q.num})">↶ Hoàn tác 1 từ</button>
+            <button type="button" class="mini-btn" onclick="clearWords('${testId}', ${q.num})">↺ Làm lại câu này</button>
+          </div>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      const partCHtml = d.partC.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text"><span class="q-num">${q.num}</span><span>${q.prompt}</span></div>
+          <div class="options-grid" style="max-width: 300px;">
+            ${["Yes", "No"].map((opt, i) => `
+              <label class="option-label" id="${testId}-opt-${q.num}-${i}">
+                <input type="radio" name="${testId}-q${q.num}" value="${opt}"
+                  onchange="onRadio('${testId}', ${q.num}, ${i}, '${opt}')" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      const partDHtml = d.partD.map(q => `
+        <div class="question-item" id="${testId}-card-${q.num}">
+          <div class="q-text"><span class="q-num">${q.num}</span><span>Chọn câu trả lời tự nhiên nhất:</span></div>
+          <div class="dialogue-prompt"><strong>${q.speaker}:</strong> ${q.line}</div>
+          <div class="options-stack">
+            ${q.options.map((opt, i) => `
+              <label class="option-label" id="${testId}-opt-${q.num}-${i}">
+                <input type="radio" name="${testId}-q${q.num}" value="${esc(opt)}"
+                  onchange="onRadio('${testId}', ${q.num}, ${i}, this.value)" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="${testId}-fb-${q.num}"></div>
+        </div>
+      `).join("");
+
+      panel.innerHTML = `
+        <div class="progress-card">
+          <div class="progress-row">
+            <span id="${testId}-progress-text">Tiến độ ${d.title}: 0 / 20 câu</span>
+            <span>20 câu × 0,5 điểm = <strong>10 điểm</strong></span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="${testId}-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="result-banner" id="${testId}-result">
+          <div style="font-weight:700; color:var(--muted);">KẾT QUẢ • ${d.title}</div>
+          <div class="result-score" id="${testId}-result-score">0 / 10</div>
+          <div class="result-comment" id="${testId}-result-comment"></div>
+          <div class="result-meta" id="${testId}-result-meta"></div>
+        </div>
+
+        <!-- Phần A -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Phần A – Vocabulary &amp; Meaning</h2>
+            <span class="section-pts">5 câu • 2,5 điểm</span>
+          </div>
+          ${testId === "test1" ? `
+            <div class="svg-showcase">
+              ${LIVING_ROOM_SVG}
+              <div class="svg-caption">Sơ đồ phòng khách Unit 2: At home (dùng để tham khảo cho Phần A và Phần C)</div>
+            </div>
+          ` : ""}
+          ${partAHtml}
+        </div>
+
+        <!-- Phần B -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Phần B – Grammar: Prepositions &amp; Sentence Structure</h2>
+            <span class="section-pts">7 câu • 3,5 điểm</span>
+          </div>
+          ${partBSelectHtml}
+          ${partBOrderHtml}
+        </div>
+
+        <!-- Phần C -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Phần C – Reading: Yes / No</h2>
+            <span class="section-pts">5 câu • 2,5 điểm</span>
+          </div>
+          <div class="reading-box">${d.readingText}</div>
+          ${partCHtml}
+        </div>
+
+        <!-- Phần D -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Phần D – Dialogue</h2>
+            <span class="section-pts">3 câu • 1,5 điểm</span>
+          </div>
+          ${partDHtml}
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-primary" onclick="requestSubmit('${testId}')">Nộp bài</button>
+          <button type="button" class="btn-secondary" onclick="resetTest('${testId}')">Làm lại đề này</button>
+        </div>
+      `;
+    }
+
+    function switchTest(testId) {
+      state.currentTest = testId;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      document.getElementById(`tab-${testId}`).classList.add("active");
+      document.getElementById(`tab-${testId}`).setAttribute("aria-selected", "true");
+
+      document.querySelectorAll(".test-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`panel-${testId}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function onRadio(testId, qNum, idx, value) {
+      state[testId].answers[qNum] = value;
+      const card = document.getElementById(`${testId}-card-${qNum}`);
+      if (card) {
+        card.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
+        const lbl = document.getElementById(`${testId}-opt-${qNum}-${idx}`);
+        if (lbl) lbl.classList.add("selected");
+      }
+      updateProgress(testId);
+    }
+
+    function onSelect(testId, qNum, value) {
+      if (value) state[testId].answers[qNum] = value;
+      else delete state[testId].answers[qNum];
+      updateProgress(testId);
+    }
+
+    function pickWord(testId, qNum, tileIdx) {
+      const arr = state[testId].orderIndices[qNum];
+      if (arr.includes(tileIdx)) return;
+      arr.push(tileIdx);
+      renderOrder(testId, qNum);
+    }
+
+    function undoWord(testId, qNum) {
+      const arr = state[testId].orderIndices[qNum];
+      if (arr.length) {
+        arr.pop();
+        renderOrder(testId, qNum);
+      }
+    }
+
+    function clearWords(testId, qNum) {
+      state[testId].orderIndices[qNum] = [];
+      renderOrder(testId, qNum);
+    }
+
+    function removeWordAt(testId, qNum, pos) {
+      state[testId].orderIndices[qNum].splice(pos, 1);
+      renderOrder(testId, qNum);
+    }
+
+    function renderOrder(testId, qNum) {
+      const q = TESTS_DATA[testId].partBOrder.find(x => x.num === qNum);
+      const arr = state[testId].orderIndices[qNum];
+      const zone = document.getElementById(`${testId}-zone-${qNum}`);
+
+      q.shuffled.forEach((_, i) => {
+        const btn = document.getElementById(`${testId}-tile-${qNum}-${i}`);
+        if (btn) btn.disabled = arr.includes(i);
+      });
+
+      if (!arr.length) {
+        zone.innerHTML = `<span class="word-order-placeholder">Bấm vào các thẻ từ bên dưới để ghép câu...</span>`;
+        delete state[testId].answers[qNum];
+      } else {
+        zone.innerHTML = arr.map((idx, pos) => `
+          <button type="button" class="word-tile placed" onclick="removeWordAt('${testId}', ${qNum}, ${pos})">${q.shuffled[idx]}</button>
+        `).join("");
+        state[testId].answers[qNum] = arr.map(idx => q.shuffled[idx]).join(" ");
+      }
+      updateProgress(testId);
+    }
+
+    function updateProgress(testId) {
+      const count = Object.keys(state[testId].answers).length;
+      const d = TESTS_DATA[testId];
+      document.getElementById(`${testId}-progress-text`).textContent = `Tiến độ ${d.title}: ${count} / 20 câu`;
+      document.getElementById(`${testId}-progress-bar`).style.width = `${(count / 20) * 100}%`;
+    }
+
+    function requestSubmit(testId) {
+      state.currentTest = testId;
+      const count = Object.keys(state[testId].answers).length;
+      if (count < 20) {
+        document.getElementById("confirmModal").classList.add("show");
+      } else {
+        gradeTest(testId);
+      }
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("show");
+    }
+
+    function forceSubmit() {
+      closeConfirmModal();
+      gradeTest(state.currentTest);
+    }
+
+    function showFeedback(testId, qNum, ok, correctText, explain) {
+      const card = document.getElementById(`${testId}-card-${qNum}`);
+      const fb = document.getElementById(`${testId}-fb-${qNum}`);
+      if (card) {
+        card.classList.remove("correct", "wrong");
+        card.classList.add(ok ? "correct" : "wrong");
+      }
+      if (fb) {
+        fb.classList.remove("ok", "err");
+        fb.classList.add("show", ok ? "ok" : "err");
+        fb.innerHTML = ok
+          ? `✅ <strong>Chính xác!</strong> (+0,5 điểm) — ${explain}`
+          : `❌ <strong>Chưa đúng.</strong> Đáp án đúng: <strong>${correctText}</strong> — ${explain}`;
+      }
+    }
+
+    function gradeTest(testId) {
+      const d = TESTS_DATA[testId];
+      const ans = state[testId].answers;
+      let correct = 0;
+
+      d.partA.forEach(q => {
+        const ok = (ans[q.num] || "") === q.answer;
+        if (ok) correct++;
+        showFeedback(testId, q.num, ok, q.answer, q.explain);
+      });
+
+      d.partBSelect.forEach(q => {
+        const ok = (ans[q.num] || "") === q.answer;
+        if (ok) correct++;
+        showFeedback(testId, q.num, ok, q.answer, q.explain);
+      });
+
+      d.partBOrder.forEach(q => {
+        const ok = (ans[q.num] || "").trim().replace(/\s+/g, " ") === q.answer;
+        if (ok) correct++;
+        showFeedback(testId, q.num, ok, q.displayAnswer, q.explain);
+      });
+
+      d.partC.forEach(q => {
+        const ok = (ans[q.num] || "") === q.answer;
+        if (ok) correct++;
+        showFeedback(testId, q.num, ok, q.answer, q.explain);
+      });
+
+      d.partD.forEach(q => {
+        const ok = (ans[q.num] || "") === q.answer;
+        if (ok) correct++;
+        showFeedback(testId, q.num, ok, q.answer, q.explain);
+      });
+
+      const score = correct * 0.5;
+      state[testId].submitted = true;
+      state[testId].score = score;
+
+      const name = (document.getElementById("studentName").value || "").trim() || "Học sinh";
+      const cls = document.getElementById("studentClass").value;
+
+      document.getElementById(`${testId}-result-score`).textContent = `${formatVN(score)} / 10`;
+      document.getElementById(`${testId}-result-comment`).textContent = getComment(score);
+      document.getElementById(`${testId}-result-meta`).textContent =
+        `Học sinh: ${name} • ${cls} • Số câu đúng: ${correct}/20 câu`;
+      document.getElementById(`${testId}-result`).classList.add("show");
+      document.getElementById(`badge-${testId}`).textContent = `${formatVN(score)}/10`;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetTest(testId) {
+      state[testId] = { answers: {}, orderIndices: { 11: [], 12: [] }, submitted: false, score: null };
+      renderTest(testId);
+      document.getElementById(`badge-${testId}`).textContent = "Chưa nộp";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTest("test1");
+      renderTest("test2");
+    });
+  </script>
+</body>
+</html>
